@@ -157,3 +157,21 @@ it("does not claim a quote saved when persistence fails", async () => {
   expect(mocks.toast).not.toHaveBeenCalledWith(expect.objectContaining({ title: "Teklif kaydedildi" }));
   expect(mocks.invoke).not.toHaveBeenCalled();
 });
+
+it.each([
+  [new Error("Edge Function returned a non-2xx status code"), "Teklif kaydedildi, e-posta gönderilemedi"],
+  [null, "Teklif gönderildi"],
+])("reports whether the member's quote email went out", async (error, title) => {
+  mocks.from.mockImplementation(table => table === "bildirimler"
+    ? { insert: async () => ({ error: null }) }
+    : { update: () => ({ eq: () => ({ select: () => ({ single: async () => ({ data: { id: "test-3" }, error: null }) }) }) }) });
+  mocks.invoke.mockResolvedValue({ data: null, error });
+  const record = { id: "test-3", user_id: "user-3", talep_no: "HMD-2026-0003", kategori: "silobas", malzeme: "Çimento", miktar: 25, birim: "Ton", teslimat_ili: "İstanbul", teslimat_tarihi: null, not_text: null, durum: "bekliyor", created_at: "2026-10-10", updated_at: "2026-10-10", teklif_detaylari: { priceBasis: "unit", vat: "included", scope: "Nakliye", delivery: "Teyit edilecek", payment: "Peşin", validUntil: "2099-12-31" } };
+  render(<AdminTalepler talepler={[record]} misafirTalepler={[]} profiles={{}} onRefresh={vi.fn()} />);
+  fireEvent.click(screen.getByText("#HMD-2026-0003"));
+  fill(/Birim fiyat/, "1250");
+  fireEvent.change(screen.getByPlaceholderText("Teklif detaylarını yazın..."), { target: { value: "Teklifimiz ektedir" } });
+  fireEvent.click(screen.getByRole("button", { name: "Teklif Gönder" }));
+  await waitFor(() => expect(mocks.toast).toHaveBeenCalledTimes(1));
+  expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ title }));
+});

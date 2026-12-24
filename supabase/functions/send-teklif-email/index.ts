@@ -132,6 +132,15 @@ serve(async (req: Request) => {
       `,
     });
 
+    // Resend reddedince hata fırlatmaz, `error` alanında döndürür; bakılmazsa panel "gönderildi" der.
+    if (emailResponse.error) {
+      console.error("Teklif maili reddedildi:", emailResponse.error);
+      return new Response(JSON.stringify({ error: "Teklif maili gönderilemedi." }), {
+        status: 502,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     console.log("Teklif email sent:", emailResponse);
 
     return new Response(JSON.stringify({ success: true }), {
