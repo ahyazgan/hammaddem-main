@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import QuoteSummary from "@/components/quotes/QuoteSummary";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTalepler } from "@/contexts/TaleplerContext";
+import { quoteTermsError, quoteTotal, readQuoteTerms } from "@/lib/quote-terms";
 
 interface Talep {
   id: string;
@@ -47,6 +49,11 @@ const filterMap: Record<string, string[]> = {
   "İptal": ["iptal"],
 };
 
+// Koşulları eksik veya süresi geçmiş teklif onaylanamaz; müşteri ekiple görüşür.
+function canApprove(t: Talep): boolean {
+  return t.durum === "teklif" && !!t.teklif_fiyat && t.teklif_fiyat > 0 && !quoteTermsError(readQuoteTerms(t.teklif_detaylari));
+}
+
 function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
@@ -58,11 +65,34 @@ interface SiparislerimViewProps {
 
 const SiparislerimView = ({ kategoriFilter, initialFilter }: SiparislerimViewProps) => {
   const { user } = useAuth();
+  const { refresh } = useTalepler();
   const [talepler, setTalepler] = useState<Talep[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState(initialFilter || "Tümü");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [iptalLoading, setIptalLoading] = useState(false);
+  const [onayLoading, setOnayLoading] = useState(false);
+
+  const onaylaTeklif = async (t: Talep) => {
+    if (!user || !canApprove(t)) return;
+    const terms = readQuoteTerms(t.teklif_detaylari);
+    const tutar = quoteTotal(t.teklif_fiyat!, t.miktar, terms).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (!confirm(`#${t.talep_no} numaralı teklifi onaylıyor musunuz?\n\n${t.miktar} ${t.birim} · ${tutar} ₺ (KDV ${terms.vat === "included" ? "dahil" : "hariç"})\n\nOnayınızla teklif koşullarını kabul etmiş olursunuz.`)) return;
+    setOnayLoading(true);
+    try {
+      // updated_at eşleşmesi: teklif bu arada değiştiyse görülmeyen fiyat onaylanmaz.
+      const { error } = await supabase.from("talepler").update({ durum: "onaylandi" }).eq("id", t.id).eq("user_id", user.id).eq("durum", "teklif").eq("updated_at", t.updated_at).select("id").single();
+      if (error) throw error;
+      // Ekibe mail gitmezse onay yine kayıtlı; müşteriyi bekletmeyelim.
+      void supabase.functions.invoke("talep-bildirim", { body: { talepId: t.id, olay: "onay" } });
+      toast({ title: "Teklif onaylandı", description: "Teslimat planı için sizinle iletişime geçeceğiz." });
+    } catch {
+      toast({ title: "Teklif onaylanamadı", description: "Teklif değişmiş veya süresi dolmuş olabilir. Güncel bilgileri kontrol edip tekrar deneyin ya da bizi arayın.", variant: "destructive" });
+    } finally {
+      await Promise.all([fetchTalepler(), refresh()]);
+      setOnayLoading(false);
+    }
+  };
 
   const iptalTalep = async (id: string) => {
     if (!user) return;
@@ -72,7 +102,7 @@ const SiparislerimView = ({ kategoriFilter, initialFilter }: SiparislerimViewPro
       const { error } = await supabase.from("talepler").update({ durum: "iptal", updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", user.id).in("durum", ["bekliyor", "teklif"]).select("id").single();
       if (error) throw error;
       setSelectedId(null);
-      await fetchTalepler();
+      await Promise.all([fetchTalepler(), refresh()]);
     } catch {
       toast({ title: "Talep iptal edilemedi", description: "Talep durumu değişmiş olabilir. Sayfayı yenileyin veya bizimle iletişime geçin.", variant: "destructive" });
     } finally { setIptalLoading(false); }
@@ -234,6 +264,15 @@ const SiparislerimView = ({ kategoriFilter, initialFilter }: SiparislerimViewPro
               ))}
 
               <QuoteSummary request={selected} />
+              {canApprove(selected) && (
+                <button
+                  onClick={() => onaylaTeklif(selected)}
+                  disabled={onayLoading || iptalLoading}
+                  className="w-full py-2.5 rounded-lg bg-green-700 text-white text-[13px] font-semibold hover:bg-green-800 disabled:opacity-50 transition-colors"
+                >
+                  {onayLoading ? "Onaylanıyor..." : "Teklifi Onayla"}
+                </button>
+              )}
               {selected.not_text && (
                 <div className="mt-2 pt-2 border-t border-border">
                   <span className="text-[10px] font-semibold tracking-[.5px] text-muted-foreground uppercase block mb-1">Not</span>
@@ -256,7 +295,7 @@ const SiparislerimView = ({ kategoriFilter, initialFilter }: SiparislerimViewPro
               {["bekliyor", "teklif"].includes(selected.durum) && (
                 <button
                   onClick={() => iptalTalep(selected.id)}
-                  disabled={iptalLoading}
+                  disabled={iptalLoading || onayLoading}
                   className="mt-3 w-full py-1.5 rounded-md border border-red-200 text-red-500 text-[11px] font-medium hover:bg-red-50 disabled:opacity-40 transition-colors"
                 >
                   {iptalLoading ? "İptal ediliyor..." : "Talebi İptal Et"}

@@ -19,14 +19,20 @@ export interface MemberTalep {
   tekrarli: boolean;
   not_text: string | null;
   created_at: string;
+  updated_at: string;
+  durum: string;
+  teklif_fiyat: number | null;
+  teklif_detaylari: { priceBasis?: string; vat?: string } | null;
   firma_adi: string | null;
   email: string | null;
   telefon: string | null;
 }
+// "yeni": talep oluşturuldu, "onay": müşteri teklifi onayladı.
+export type Olay = "yeni" | "onay";
 interface Dependencies {
   getUserId: (token: string) => Promise<string | null>;
   loadTalep: (id: string, userId: string) => Promise<MemberTalep | null>;
-  notify: (talep: MemberTalep) => Promise<void>;
+  notify: (talep: MemberTalep, olay: Olay) => Promise<void>;
   now?: () => number;
 }
 
@@ -48,19 +54,26 @@ export function createMemberTalepNotifyHandler(deps: Dependencies) {
     if (!userId) return json({ error: "Oturum doğrulanamadı." }, 401);
 
     let talepId: unknown;
-    try { talepId = (await req.json())?.talepId; } catch { /* aşağıda reddedilir */ }
+    let olay: Olay = "yeni";
+    try {
+      const body = await req.json();
+      talepId = body?.talepId;
+      if (body?.olay === "onay") olay = "onay";
+    } catch { /* aşağıda reddedilir */ }
     if (typeof talepId !== "string" || !UUID.test(talepId)) return json({ error: "Geçersiz talep." }, 400);
 
     const talep = await deps.loadTalep(talepId, userId);
     if (!talep) return json({ error: "Talep bulunamadı." }, 404);
-    const age = (deps.now?.() ?? Date.now()) - new Date(talep.created_at).getTime();
-    if (sent.has(talep.id) || !(age >= 0 && age <= WINDOW)) return json({ sent: false });
+    const age = (deps.now?.() ?? Date.now()) - new Date(olay === "onay" ? talep.updated_at : talep.created_at).getTime();
+    const key = `${olay}:${talep.id}`;
+    if (olay === "onay" && talep.durum !== "onaylandi") return json({ sent: false });
+    if (sent.has(key) || !(age >= 0 && age <= WINDOW)) return json({ sent: false });
 
-    sent.add(talep.id);
+    sent.add(key);
     try {
-      await deps.notify(talep);
+      await deps.notify(talep, olay);
     } catch (err) {
-      sent.delete(talep.id);
+      sent.delete(key);
       console.error("Üye talep bildirimi gönderilemedi:", err);
       return json({ error: "Bildirim gönderilemedi." }, 502);
     }
@@ -78,8 +91,14 @@ const escapeHtml = (v: unknown): string =>
 const aciliyetEtiketi: Record<string, string> = { normal: "🟢 Normal", acil: "🟡 Acil", cok_acil: "🔴 Çok Acil" };
 const kategoriEtiketi: Record<string, string> = { insaat: "Hafriyat & İnşaat", hafriyat: "Hafriyat & İnşaat", silobas: "Silobas" };
 
-export function buildMemberTalepEmail(talep: MemberTalep): { subject: string; html: string } {
+export function buildMemberTalepEmail(talep: MemberTalep, olay: Olay = "yeni"): { subject: string; html: string } {
+  const onay = olay === "onay";
+  const fiyat = talep.teklif_fiyat;
+  const birimFiyat = talep.teklif_detaylari?.priceBasis !== "total";
+  const para = (v: number) => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const kdv = talep.teklif_detaylari?.vat === "included" ? "KDV dahil" : "KDV hariç";
   const satirlar: Array<[string, unknown]> = [
+    ["Onaylanan Tutar", onay && fiyat ? `${para(birimFiyat ? Math.round(fiyat * talep.miktar * 100) / 100 : fiyat)} ₺ (${kdv})` : null],
     ["Firma", talep.firma_adi],
     ["E-posta", talep.email],
     ["Hizmet", talep.hizmet_tipi === "nakliye" ? "🚛 Sadece Nakliye" : "📦 Satın Alma"],
@@ -97,7 +116,7 @@ export function buildMemberTalepEmail(talep: MemberTalep): { subject: string; ht
   const ozet = [talep.malzeme, `${talep.miktar} ${talep.birim}`, talep.teslimat_ili].filter(Boolean).join(" · ");
   const html = `
     <div style="font-family: -apple-system, Segoe UI, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px;">
-      <h2 style="color: #e8620a; margin: 0 0 4px;">🔔 Yeni Üye Talebi</h2>
+      <h2 style="color: #e8620a; margin: 0 0 4px;">${onay ? "✅ Müşteri Teklifi Onayladı" : "🔔 Yeni Üye Talebi"}</h2>
       <p style="margin: 0 0 16px; font-size: 13px; color: #888;">
         Takip no: <strong style="color: #333;">#${escapeHtml(talep.talep_no)}</strong>
       </p>
@@ -121,5 +140,5 @@ export function buildMemberTalepEmail(talep: MemberTalep): { subject: string; ht
       </p>
     </div>
   `;
-  return { subject: `🔔 Yeni üye talebi #${talep.talep_no} · ${ozet}`, html };
+  return { subject: `${onay ? "✅ Teklif onaylandı" : "🔔 Yeni üye talebi"} #${talep.talep_no} · ${ozet}`, html };
 }
