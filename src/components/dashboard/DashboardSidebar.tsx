@@ -127,7 +127,7 @@ const DashboardSidebar = ({ activeNav, onNavChange, open, onClose, user }: Props
               Yönetim
             </div>
             <div
-              onClick={() => navigate("/yazgan")}
+              onClick={() => navigate("/admin")}
               className="flex items-center gap-2 px-2.5 py-[7px] rounded-[6px] cursor-pointer text-[12px] font-medium mb-[1px] transition-all text-muted-foreground hover:bg-muted hover:text-foreground border border-transparent"
             >
               <span className="text-[14px] w-[18px] text-center shrink-0">⚡</span>

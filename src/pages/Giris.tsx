@@ -13,16 +13,16 @@ const Giris = () => {
   const [showForgot, setShowForgot] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [forgotLoading, setForgotLoading] = useState(false);
-  const { signIn, user, loading: authLoading } = useAuth();
+  const { signIn, user, isAdmin, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  // Redirect if already logged in (e.g. after Google OAuth)
+  // Şifreli giriş, Google dönüşü ve açık oturum aynı yerden yönlenir: admin panele, müşteri kendi paneline.
   useEffect(() => {
     if (!authLoading && user) {
-      navigate("/dashboard", { replace: true });
+      navigate(isAdmin ? "/admin" : "/dashboard", { replace: true });
     }
-  }, [user, authLoading, navigate]);
+  }, [user, isAdmin, authLoading, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,11 +31,18 @@ const Giris = () => {
     setLoading(false);
 
     if (error) {
-      toast({ title: "Giriş başarısız", description: error.message, variant: "destructive" });
-    } else {
-      navigate("/dashboard");
+      const description = error.message === "Invalid login credentials" ? "E-posta veya şifre hatalı." : error.message;
+      toast({ title: "Giriş başarısız", description, variant: "destructive" });
     }
   };
+
+  if (user) {
+    return (
+      <div className="min-h-screen bg-off flex items-center justify-center text-sm text-muted-foreground">
+        Giriş yapılıyor...
+      </div>
+    );
+  }
 
   return (
     <>
@@ -107,7 +114,7 @@ const Giris = () => {
             onClick={async () => {
               const { error } = await supabase.auth.signInWithOAuth({
                 provider: "google",
-                options: { redirectTo: window.location.origin + "/dashboard" },
+                options: { redirectTo: window.location.origin + "/giris", queryParams: { prompt: "select_account" } },
               });
               if (error) toast({ title: "Hata", description: error.message, variant: "destructive" });
             }}
