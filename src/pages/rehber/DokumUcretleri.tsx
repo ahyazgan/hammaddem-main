@@ -5,7 +5,7 @@ import Footer from "@/components/landing/Footer";
 import HafriyatTeklifForm from "@/components/hafriyat/HafriyatTeklifForm";
 import HafriyatKaynaklar from "@/components/hafriyat/HafriyatKaynaklar";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/utils/seoSchemas";
-import { DOKUM_UCRETLERI, DOKUM_FAQ, HAFRIYAT_FIYAT_GUNCELLEME } from "@/data/hafriyatFiyatData";
+import { DOKUM_UCRETLERI, DOKUM_FAQ, DOKUM_GUNCELLEME } from "@/data/hafriyatFiyatData";
 import { ArrowRight, Phone, Info, MapPin, FileText, ExternalLink } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
@@ -63,7 +63,7 @@ const DokumUcretleri = () => {
             </nav>
             <div className="max-w-[760px]">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-navy-light text-navy border border-navy-border mb-4">
-                <FileText className="w-3 h-3" /> Rehber · {HAFRIYAT_FIYAT_GUNCELLEME}
+                <FileText className="w-3 h-3" /> Rehber · {DOKUM_GUNCELLEME}
               </span>
               <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
                 Hafriyat Döküm Ücretleri 2026 —<br />
@@ -174,8 +174,8 @@ const DokumUcretleri = () => {
             <p className="text-sm text-txt-2 leading-[1.8] mb-4">
               Bir kamyon hafriyatın toplam maliyeti üç kalemden oluşur: <strong>kazı ve yükleme</strong>,{" "}
               <strong>nakliye</strong> ve <strong>döküm bedeli</strong>. Kantarlı sahalarda döküm ton
-              üzerinden hesaplanır; 15 tonluk bir kamyon İstanbul'da 78 TL/ton tarifesiyle yaklaşık
-              1.170 TL, Ankara'da 160 TL/ton + KDV tarifesiyle yaklaşık 2.880 TL döküm bedeli doğurur.
+              üzerinden hesaplanır; 15 tonluk bir kamyon İstanbul'da 210 TL/ton tarifesiyle yaklaşık
+              3.150 TL, Ankara'da 100 TL/ton + KDV tarifesiyle yaklaşık 1.800 TL döküm bedeli doğurur.
               Kantarsız sahalarda ise araç tipine göre sabit bedel alınır (Bursa'da 18 m³ üzeri araç için
               5.100 TL, İzmir'de dört dingilli kamyon için 3.125 TL gibi).
             </p>

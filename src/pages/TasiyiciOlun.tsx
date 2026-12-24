@@ -1,4 +1,5 @@
 import BrandBenefitCard from "@/components/brand/BrandBenefitCard";
+import KvkkNotu from "@/components/KvkkNotu";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import Navbar from "@/components/landing/Navbar";
@@ -134,6 +135,7 @@ const TasiyiciOlun = () => {
                   className="w-full px-6 py-3 rounded-xl text-sm font-semibold text-primary-foreground bg-primary shadow-[0_2px_12px_rgba(232,98,10,.25)] hover:bg-accent-hover transition-all disabled:opacity-60 flex items-center justify-center gap-2 mt-2">
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />} {loading ? "Gönderiliyor..." : "Başvur"}
                 </button>
+                <KvkkNotu />
               </form>
             </div>
           </div>

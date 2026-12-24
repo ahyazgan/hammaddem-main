@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Linkedin, Twitter, Phone, Mail, MapPin } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { SIRKET_UNVANI } from "@/lib/sirket";
 
 const Footer = () => {
   return (
@@ -13,7 +14,7 @@ const Footer = () => {
           </Link>
           <p className="text-[13px] text-txt-2 leading-[1.75] mb-5">
             Türkiye genelinde hammadde tedarik ve lojistik çözümleri sunan dijital platform.
-            Hammaddem, <strong className="text-txt-2 font-semibold">Yazgan Nakliye İnşaat ve Orman Ürünleri San. ve Tic. Ltd. Şti.</strong> kuruluşudur. 1997’den beri.
+            Hammaddem, <strong className="text-txt-2 font-semibold">{SIRKET_UNVANI}</strong> kuruluşudur.
           </p>
           <div className="flex flex-col gap-2">
             <a href="tel:+905393308617" className="flex items-center gap-2 text-[13px] text-txt-2 no-underline hover:text-primary transition-colors">
@@ -123,7 +124,7 @@ const Footer = () => {
 
       {/* Bottom bar */}
       <div className="max-w-[1100px] mx-auto px-4 md:px-10 border-t border-border py-5 flex items-center justify-between flex-wrap gap-3">
-        <span className="text-xs text-txt-3">© 2026 Hammaddem — Yazgan Nakliye İnşaat ve Orman Ürünleri San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.</span>
+        <span className="text-xs text-txt-3">© 2026 Hammaddem — {SIRKET_UNVANI} Tüm hakları saklıdır.</span>
         <div className="flex flex-wrap items-center gap-4">
           <button type="button" onClick={() => window.dispatchEvent(new Event("hammaddem:open-preferences"))} className="min-h-11 text-xs text-txt-3 hover:text-txt-2">Çerez Tercihleri</button>
           <Link to="/cerez-politikasi" className="text-xs text-txt-3 no-underline hover:text-txt-2 transition-colors">Çerez Politikası</Link>

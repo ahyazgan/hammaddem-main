@@ -14,7 +14,7 @@ import HeroGorsel from "@/components/HeroGorsel";
 const fiyat = getFiyatBySlug("stabilize")!;
 const canonical = "https://hammaddem.co/malzeme/stabilize";
 const title = "Stabilize Malzeme Fiyatı 2026 | Ton ve Kamyon Fiyatı";
-const description = "Stabilize malzeme fiyatı 2026: kırma taş stabilize 150–350 TL/ton. Yol altyapısı ve temel dolgusu için damperli araçla teslimat. İşinize özel teklif.";
+const description = "Stabilize malzeme fiyatı 2026: kırma taş stabilize 350–550 TL/ton. Yol altyapısı ve temel dolgusu için damperli araçla teslimat. İşinize özel teklif.";
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },

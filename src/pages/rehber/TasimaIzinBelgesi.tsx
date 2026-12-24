@@ -141,8 +141,8 @@ const TasimaIzinBelgesi = () => {
                 <h3 className="font-bold text-sm mb-2">İstanbul örneği: belge bedeli</h3>
                 <p className="text-sm text-txt-2 leading-relaxed mb-3">
                   İBB'nin 2026 çevre ücret tarifesinde hafriyat toprağı ve inşaat/yıkıntı atıkları
-                  taşıma izin belgesi <strong>kamyon başına 655 TL</strong>, depolama bedeli
-                  <strong> ton başına 78 TL</strong> olarak belirlendi.
+                  taşıma izin belgesi <strong>kamyon başına 1.415 TL</strong>, depolama bedeli
+                  <strong> ton başına en fazla 210 TL</strong> olarak belirlendi.
                 </p>
                 {istanbul.kaynaklar.slice(0, 1).map((k) => (
                   <a key={k.url} href={k.url} target="_blank" rel="noopener noreferrer nofollow" className="text-xs text-txt-2 hover:text-navy inline-flex items-start gap-1.5 no-underline hover:underline">

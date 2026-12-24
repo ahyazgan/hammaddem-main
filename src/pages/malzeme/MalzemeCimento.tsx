@@ -14,7 +14,7 @@ import HeroGorsel from "@/components/HeroGorsel";
 const fiyat = getFiyatBySlug("cimento")!;
 const canonical = "https://hammaddem.co/malzeme/cimento";
 const title = "Dökme Çimento Ton Fiyatı 2026 | Silobas ile Teslimat";
-const description = "Dökme çimento ton fiyatı 2026: CEM I ve CEM II 2.500–4.500 TL/ton. Silobas ile beton santrali ve şantiyeye teslimat, 11 ilde. İşinize özel teklif.";
+const description = "Dökme çimento ton fiyatı 2026: CEM I ve CEM II 3.000–4.800 TL/ton. Silobas ile beton santrali ve şantiyeye teslimat, 11 ilde. İşinize özel teklif.";
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },

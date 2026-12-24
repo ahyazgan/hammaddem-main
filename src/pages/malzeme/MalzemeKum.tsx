@@ -13,8 +13,8 @@ import { getFiyatBySlug } from "@/data/fiyatData";
 import HeroGorsel from "@/components/HeroGorsel";
 const fiyat = getFiyatBySlug("kum")!;
 const canonical = "https://hammaddem.co/malzeme/kum";
-const title = "İnşaat Kumu Fiyatları 2026 | Ton Fiyatı 250–600 TL";
-const description = "İnşaat kumu ton fiyatı 250–600 TL (2026). Dere kumu, kırma ve yıkanmış kum; 1 kamyon kum fiyatı ve 11 ilde teslimat. İşinize özel teklif.";
+const title = "İnşaat Kumu Fiyatları 2026 | Ton Fiyatı 450–850 TL";
+const description = "İnşaat kumu ton fiyatı 450–850 TL (2026). Dere kumu, kırma ve yıkanmış kum; 1 kamyon kum fiyatı ve 11 ilde teslimat. İşinize özel teklif.";
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },

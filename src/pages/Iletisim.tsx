@@ -1,4 +1,5 @@
 import BrandIcon from "@/components/brand/BrandIcon";
+import KvkkNotu from "@/components/KvkkNotu";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import Navbar from "@/components/landing/Navbar";
@@ -7,6 +8,7 @@ import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { notifyForm } from "@/lib/form-notify";
+import { SIRKET_UNVANI } from "@/lib/sirket";
 
 const Iletisim = () => {
   const [form, setForm] = useState({ ad: "", email: "", mesaj: "" });
@@ -79,7 +81,7 @@ const Iletisim = () => {
                   <div>
                     <h3 className="font-bold text-base mb-1">Adres</h3>
                     <p className="text-sm text-txt-2">İstanbul, Türkiye</p>
-                    <p className="text-xs text-txt-3 mt-1.5">İşletme: Hammaddem — Yazgan Nakliyat</p>
+                    <p className="text-xs text-txt-3 mt-1.5">İşletme: Hammaddem — {SIRKET_UNVANI}</p>
                   </div>
                 </div>
               </div>
@@ -127,6 +129,7 @@ const Iletisim = () => {
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} {loading ? "Gönderiliyor..." : "Gönder"}
                 </button>
+                <KvkkNotu />
               </form>
             </div>
           </div>
