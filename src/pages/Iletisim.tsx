@@ -6,6 +6,7 @@ import Footer from "@/components/landing/Footer";
 import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyForm } from "@/lib/form-notify";
 
 const Iletisim = () => {
   const [form, setForm] = useState({ ad: "", email: "", mesaj: "" });
@@ -15,12 +16,15 @@ const Iletisim = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      const id = crypto.randomUUID();
       const { error } = await supabase.from("iletisim_mesajlari").insert({
+        id,
         ad_soyad: form.ad,
         email: form.email,
         mesaj: form.mesaj,
       });
       if (error) throw error;
+      notifyForm("iletisim", id);
       toast.success("Mesajınız alındı, en kısa sürede dönüş yapacağız.");
       setForm({ ad: "", email: "", mesaj: "" });
     } catch {
