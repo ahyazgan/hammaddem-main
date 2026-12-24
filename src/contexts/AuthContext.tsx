@@ -18,21 +18,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [role, setRole] = useState<{ userId: string; isAdmin: boolean } | null>(null);
+
+  // Rol sorgusu bitmeden kullanıcı "yüklendi" sayılmaz; yoksa admin bir an yetkisiz görünür.
+  const roleKnown = !!user && role?.userId === user.id;
+  const loading = !ready || (!!user && !roleKnown);
+  const isAdmin = roleKnown && !!role?.isAdmin;
 
   const checkAdmin = async (userId: string) => {
+    let failed = false;
+    let admin = false;
     try {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("user_roles")
         .select("role")
         .eq("user_id", userId)
         .eq("role", "admin")
         .maybeSingle();
-      setIsAdmin(!!data);
+      failed = !!error;
+      admin = !!data;
     } catch {
-      setIsAdmin(false);
+      failed = true;
     }
+    // Oturum yenilenirken geçici bir hata, bilinen rolü düşürmesin.
+    setRole(prev => failed && prev?.userId === userId ? prev : { userId, isAdmin: admin });
   };
 
   useEffect(() => {
@@ -41,18 +51,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session);
         setUser(session?.user ?? null);
 
-        if (session?.user) {
-          // Use setTimeout to avoid Supabase deadlock with async in callback
-          checkAdmin(session.user.id).finally(() => setLoading(false));
-        } else {
-          setIsAdmin(false);
-          setLoading(false);
-        }
+        setReady(true);
+
+        // Await edilmez: callback içinde beklemek Supabase oturum kilidini tıkar.
+        if (session?.user) void checkAdmin(session.user.id);
+        else setRole(null);
       }
     );
 
     // Fallback: if INITIAL_SESSION doesn't fire within 3s, stop loading
-    const timeout = setTimeout(() => setLoading(false), 3000);
+    const timeout = setTimeout(() => setReady(true), 3000);
 
     return () => {
       subscription.unsubscribe();
