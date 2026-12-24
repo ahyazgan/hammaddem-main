@@ -15,6 +15,7 @@ const talep: MemberTalep = {
   id: TALEP_ID, talep_no: "HMD-2026-0100", kategori: "insaat", malzeme: "Kum", miktar: 100, birim: "Ton",
   teslimat_ili: "İstanbul", adres: "Tuzla <OSB>", teslimat_tarihi: null, aciliyet: "acil", hizmet_tipi: "satin_alma",
   tekrarli: false, not_text: null, created_at: new Date(NOW - 60_000).toISOString(),
+  updated_at: new Date(NOW - 60_000).toISOString(), durum: "bekliyor", teklif_fiyat: null, teklif_detaylari: null,
   firma_adi: null, email: "musteri@example.com", telefon: "05551234567",
 };
 const post = (body: unknown, token = "user-token") => new Request("https://example.test", {
@@ -55,6 +56,23 @@ describe("member request notification endpoint", () => {
     const api = setup({ ...talep, created_at: new Date(NOW - 11 * 60_000).toISOString() });
     expect(await (await api.handler(post({ talepId: TALEP_ID }))).json()).toEqual({ sent: false });
     expect(api.notify).not.toHaveBeenCalled();
+  });
+
+  it("announces a fresh approval of an old request once, and only when it is approved", async () => {
+    const old = new Date(NOW - 5 * 86_400_000).toISOString();
+    const approved = { ...talep, created_at: old, durum: "onaylandi", teklif_fiyat: 250, teklif_detaylari: { priceBasis: "unit", vat: "excluded" } };
+    const api = setup(approved);
+    expect(await (await api.handler(post({ talepId: TALEP_ID, olay: "onay" }))).json()).toEqual({ sent: true });
+    expect(await (await api.handler(post({ talepId: TALEP_ID, olay: "onay" }))).json()).toEqual({ sent: false });
+    expect(api.notify).toHaveBeenCalledTimes(1);
+    expect(api.notify).toHaveBeenCalledWith(approved, "onay");
+    const pending = setup({ ...approved, durum: "teklif" });
+    expect(await (await pending.handler(post({ talepId: TALEP_ID, olay: "onay" }))).json()).toEqual({ sent: false });
+    const stale = setup({ ...approved, updated_at: old });
+    expect(await (await stale.handler(post({ talepId: TALEP_ID, olay: "onay" }))).json()).toEqual({ sent: false });
+    const mail = buildMemberTalepEmail(approved, "onay");
+    expect(mail.subject).toContain("Teklif onaylandı #HMD-2026-0100");
+    expect(mail.html).toContain("25.000,00 ₺ (KDV hariç)");
   });
 
   it("reports a failed email and allows a retry", async () => {

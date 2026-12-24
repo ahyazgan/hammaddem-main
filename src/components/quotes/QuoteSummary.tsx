@@ -27,7 +27,7 @@ export default function QuoteSummary({ request }: Props) {
         <div><dt className="font-semibold">Geçerlilik</dt><dd className="text-txt-2">{terms.validUntil ? `${new Date(`${terms.validUntil}T12:00:00+03:00`).toLocaleDateString("tr-TR")} gün sonuna kadar (Türkiye saati)` : "Belirtilmedi; güncel fiyatı teyit edin."}</dd></div>
       </dl>
       {active && <>
-        <p className={`mt-4 text-sm ${expired ? "text-amber-800" : "text-txt-2"}`}>{expired ? "Bu teklifin geçerlilik süresi doldu. Güncel fiyat ve uygunluk için ekibimize ulaşın." : "Teklif ve teslimat planını görüşmek için bize ulaşın. Talep oluşturmak veya bu bağlantıları açmak sipariş onayı değildir."}</p>
+        <p className={`mt-4 text-sm ${expired ? "text-amber-800" : "text-txt-2"}`}>{expired ? "Bu teklifin geçerlilik süresi doldu. Güncel fiyat ve uygunluk için ekibimize ulaşın." : "Teklif ve teslimat planını görüşmek için bize ulaşın. Bu bağlantıları açmak sipariş onayı değildir."}</p>
         <div className="flex flex-wrap gap-2 mt-3">
           <a href="tel:+905393308617" className="inline-flex items-center gap-2 bg-primary text-white rounded-lg px-3 py-2 text-sm font-semibold"><Phone size={16} /> Teklifi görüş</a>
           <a href={`https://wa.me/905393308617?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-background rounded-lg px-3 py-2 text-sm font-semibold"><MessageCircle size={16} /> WhatsApp</a>

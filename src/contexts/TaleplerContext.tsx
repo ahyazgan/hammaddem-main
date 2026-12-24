@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, useEffect, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -22,36 +22,39 @@ export interface Talep {
 interface TaleplerContextType {
   talepler: Talep[];
   loading: boolean;
+  refresh: () => Promise<void>;
 }
 
-const TaleplerContext = createContext<TaleplerContextType>({ talepler: [], loading: true });
+const TaleplerContext = createContext<TaleplerContextType>({ talepler: [], loading: true, refresh: async () => undefined });
 
 export const TaleplerProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const [talepler, setTalepler] = useState<Talep[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const refresh = useCallback(async () => {
     if (!user) return;
-    const fetchData = async () => {
-      const { data } = await supabase
-        .from("talepler")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-      if (data) setTalepler(data as unknown as Talep[]);
-      setLoading(false);
-    };
-    fetchData();
-    const channel = supabase
-      .channel("talepler-shared")
-      .on("postgres_changes", { event: "*", schema: "public", table: "talepler" }, fetchData)
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    const { data } = await supabase
+      .from("talepler")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+    if (data) setTalepler(data as unknown as Talep[]);
+    setLoading(false);
   }, [user]);
 
+  useEffect(() => {
+    if (!user) return;
+    refresh();
+    const channel = supabase
+      .channel("talepler-shared")
+      .on("postgres_changes", { event: "*", schema: "public", table: "talepler" }, refresh)
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user, refresh]);
+
   return (
-    <TaleplerContext.Provider value={{ talepler, loading }}>
+    <TaleplerContext.Provider value={{ talepler, loading, refresh }}>
       {children}
     </TaleplerContext.Provider>
   );

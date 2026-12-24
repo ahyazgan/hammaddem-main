@@ -10,20 +10,20 @@ Deno.serve(createMemberTalepNotifyHandler({
   },
   async loadTalep(id, userId) {
     const { data: talep } = await supabase.from("talepler")
-      .select("id, talep_no, kategori, malzeme, miktar, birim, teslimat_ili, adres, teslimat_tarihi, aciliyet, hizmet_tipi, tekrarli, not_text, created_at")
+      .select("id, talep_no, kategori, malzeme, miktar, birim, teslimat_ili, adres, teslimat_tarihi, aciliyet, hizmet_tipi, tekrarli, not_text, created_at, updated_at, durum, teklif_fiyat, teklif_detaylari")
       .eq("id", id).eq("user_id", userId).maybeSingle();
     if (!talep) return null;
     const { data: profile } = await supabase.from("profiles").select("firma_adi, email, telefon").eq("user_id", userId).maybeSingle();
     return { ...talep, firma_adi: profile?.firma_adi || null, email: profile?.email || null, telefon: profile?.telefon || null };
   },
-  async notify(talep) {
+  async notify(talep, olay) {
     const apiKey = Deno.env.get("RESEND_API_KEY");
     const to = Deno.env.get("NOTIFY_EMAIL");
     if (!apiKey || !to) {
       console.warn("Bildirim maili atlandı: RESEND_API_KEY veya NOTIFY_EMAIL tanımlı değil.");
       return;
     }
-    const { subject, html } = buildMemberTalepEmail(talep);
+    const { subject, html } = buildMemberTalepEmail(talep, olay);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       signal: AbortSignal.timeout(8000),
