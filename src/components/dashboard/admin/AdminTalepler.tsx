@@ -161,7 +161,7 @@ const AdminTalepler = ({ talepler, misafirTalepler, profiles, onRefresh }: Props
         // Talep ve panel bildirimi kaydedildi; yalnızca e-posta gitmedi — bunu gizleme.
         toast({
           title: "Teklif kaydedildi, e-posta gönderilemedi",
-          description: `Müşteri teklifi panelde görecek. E-posta hatası: ${mailError.message}`,
+          description: "Müşteri teklifi panelde görecek ama e-posta gitmedi. Telefon veya WhatsApp ile haber verin.",
           variant: "destructive",
         });
       } else {
