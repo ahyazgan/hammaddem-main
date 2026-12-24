@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { SIRKET_UNVANI } from "@/lib/sirket";
 
 const Kvkk = () => (
   <div className="min-h-screen bg-background">
@@ -22,7 +23,7 @@ const Kvkk = () => (
         <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Hammaddem olarak veri sorumlusu sıfatıyla kişisel verilerinizi aşağıda açıklanan çerçevede işlemekteyiz.</p>
 
         <h2>1. Veri Sorumlusu</h2>
-        <p>Hammaddem — İstanbul, Türkiye<br />İletişim: info@hammaddem.co</p>
+        <p>{SIRKET_UNVANI} (Hammaddem) — İstanbul, Türkiye<br />İletişim: info@hammaddem.co</p>
 
         <h2>2. İşlenen Kişisel Veriler</h2>
         <p>Kimlik bilgileri (ad, soyad), iletişim bilgileri (e-posta, telefon, adres), firma bilgileri, işlem güvenliği bilgileri (IP adresi, oturum bilgileri) ve hizmet kullanım bilgileri (talep detayları, teslimat bilgileri) işlenmektedir.</p>

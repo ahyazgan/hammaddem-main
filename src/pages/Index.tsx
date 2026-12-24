@@ -7,6 +7,7 @@ import Hizmetler from "@/components/landing/Hizmetler";
 import Neden from "@/components/landing/Neden";
 import Footer from "@/components/landing/Footer";
 import ProjectResources from "@/components/landing/ProjectResources";
+import { SIRKET_UNVANI_TAM } from "@/lib/sirket";
 
 const Index = () => {
   return (
@@ -39,13 +40,12 @@ const Index = () => {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "Hammaddem",
-          "legalName": "Yazgan Nakliye İnşaat ve Orman Ürünleri Sanayi ve Ticaret Limited Şirketi",
+          "legalName": SIRKET_UNVANI_TAM,
           "brand": { "@type": "Brand", "name": "Hammaddem" },
           "url": "https://hammaddem.co",
           "logo": "https://hammaddem.co/favicon.png",
           "telephone": "+905393308617",
           "email": "info@hammaddem.co",
-          "foundingDate": "1997-01-01",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Beykoz",
@@ -54,7 +54,7 @@ const Index = () => {
           },
           "areaServed": ["İstanbul", "Kocaeli", "Bursa", "Tekirdağ", "Sakarya", "Yalova", "Balıkesir", "Çanakkale", "Edirne", "Ankara", "İzmir"],
           "sameAs": [],
-          "description": "1997'den beri hafriyat ve nakliye hizmeti veren işletme. Temel kazısı, hafriyat toprağı taşıma, moloz kaldırma, dolgu ve arazi tesviyesi; silobas ile dökme çimento, kalsit, kireç ve damperli araçlarla kum, çakıl, mıcır teslimatı.",
+          "description": "Hafriyat ve nakliye hizmeti veren işletme. Temel kazısı, hafriyat toprağı taşıma, moloz kaldırma, dolgu ve arazi tesviyesi; silobas ile dökme çimento, kalsit, kireç ve damperli araçlarla kum, çakıl, mıcır teslimatı.",
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",

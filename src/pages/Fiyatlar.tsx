@@ -9,7 +9,7 @@ import { buildBreadcrumbJsonLd } from "@/utils/seoSchemas";
 import HeroGorsel from "@/components/HeroGorsel";
 const canonical = "https://hammaddem.co/fiyatlar";
 const title = "Hammadde Fiyatları 2026 | Kum, Çakıl, Çimento Ton Fiyatı";
-const description = "Kum çakıl fiyatları 2026 ve 10 hammaddenin ton fiyatı: kum 250–600 TL, çakıl 200–500 TL, çimento 2.500–4.500 TL. İşinize özel teslimatlı teklif.";
+const description = "Kum çakıl fiyatları 2026 ve 10 hammaddenin ton fiyatı: kum 450–850 TL, çakıl 450–700 TL, çimento 3.000–4.800 TL. İşinize özel teslimatlı teklif.";
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Ana Sayfa", url: "/" },
@@ -38,9 +38,9 @@ const Fiyatlar = () => {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: "Çimento ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 2.500 – 4.500 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir." } },
-      { "@type": "Question", name: "Kum ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "İnşaat kumu ton fiyatı 250 – 600 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir." } },
-      { "@type": "Question", name: "Çakıl ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "Çakıl ton fiyatı 200 – 500 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." } },
+      { "@type": "Question", name: "Çimento ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir." } },
+      { "@type": "Question", name: "Kum ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "İnşaat kumu ton fiyatı 450 – 850 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir." } },
+      { "@type": "Question", name: "Çakıl ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "Çakıl ton fiyatı 450 – 700 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." } },
       { "@type": "Question", name: "Kireç ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "Kireç ton fiyatı 2.000 – 5.000 TL arasında değişmektedir. Sönmemiş kireç (CaO) saflığa göre üst banda, sönmüş kireç alt-orta banda yakındır." } },
       { "@type": "Question", name: "Hammadde fiyatları neden değişiyor?", acceptedAnswer: { "@type": "Answer", text: "Hammadde fiyatları; enerji maliyetleri, döviz kuru, arz-talep dengesi, nakliye mesafesi ve mevsimsel talep dalgalanmalarına göre değişiklik gösterir." } },
     ],
@@ -179,9 +179,9 @@ const Fiyatlar = () => {
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-8 text-foreground">Hammadde Fiyatları Hakkında Sık Sorulan Sorular</h2>
             <div className="space-y-5">
               {[
-                { q: "Çimento ton fiyatı ne kadar?", a: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 2.500 – 4.500 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir. Güncel çimento fiyatı için online teklif alın." },
-                { q: "Kum ton fiyatı ne kadar?", a: "İnşaat kumu ton fiyatı 250 – 600 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir. Bölge ve miktara bağlı olarak indirim uygulanabilir." },
-                { q: "Çakıl ton fiyatı ne kadar?", a: "Çakıl ton fiyatı 200 – 500 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." },
+                { q: "Çimento ton fiyatı ne kadar?", a: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir. Güncel çimento fiyatı için online teklif alın." },
+                { q: "Kum ton fiyatı ne kadar?", a: "İnşaat kumu ton fiyatı 450 – 850 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir. Bölge ve miktara bağlı olarak indirim uygulanabilir." },
+                { q: "Çakıl ton fiyatı ne kadar?", a: "Çakıl ton fiyatı 450 – 700 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." },
                 { q: "Kireç ton fiyatı ne kadar?", a: "Kireç ton fiyatı 2.000 – 5.000 TL arasında değişmektedir. Sönmemiş kireç (CaO) saflığa göre üst banda, sönmüş kireç alt-orta banda yakındır. Mikronize ve torbalı kireç için ayrıca teklif alın." },
                 { q: "Hammadde fiyatları neden değişiyor?", a: "Hammadde fiyatları; enerji maliyetleri, döviz kuru, arz-talep dengesi, nakliye mesafesi ve mevsimsel talep dalgalanmalarına göre değişiklik gösterir. En güncel fiyat bilgisi için platformumuz üzerinden teklif alabilirsiniz." },
                 { q: "Toplu siparişte indirim var mı?", a: "Evet, düzenli ve yüksek hacimli siparişlerde özel fiyatlandırma uygulanmaktadır. Düzenli tedarik anlaşması için bizimle iletişime geçin." },

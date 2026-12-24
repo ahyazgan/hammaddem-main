@@ -107,6 +107,25 @@ serve(async (req: Request) => {
       });
     }
 
+    // Fiyat ve koşullar istekten değil, panelin az önce kaydettiği talepten okunur.
+    const kosul = (talep.teklif_detaylari ?? {}) as Record<string, string | undefined>;
+    const toplamFiyat = kosul.priceBasis === "total";
+    const kdv = kosul.vat === "included" ? " (KDV dahil)" : kosul.vat === "excluded" ? " (KDV hariç)" : "";
+    const fiyat = Number(talep.teklif_fiyat);
+    const teklifSatirlari: Array<[string, string | undefined]> = [
+      [
+        toplamFiyat ? "Toplam Fiyat" : "Birim Fiyat",
+        fiyat > 0
+          ? `${fiyat.toLocaleString("tr-TR")} ₺${toplamFiyat ? "" : ` / ${talep.birim}`}${kdv}`
+          : undefined,
+      ],
+      ["Teklife Dahil", kosul.scope],
+      ["Kapsam Dışı", kosul.exclusions],
+      ["Teslimat", kosul.delivery],
+      ["Ödeme", kosul.payment],
+      ["Geçerlilik", kosul.validUntil?.split("-").reverse().join(".")],
+    ];
+
     // Send email
     const emailResponse = await resend.emails.send({
       from: Deno.env.get("RESEND_FROM_EMAIL") || "Hammaddem <noreply@hammaddem.co>",
@@ -126,6 +145,10 @@ serve(async (req: Request) => {
             <tr><td style="padding: 4px 0;"><strong>Malzeme:</strong></td><td>${escapeHtml(talep.malzeme || talep.kategori)}</td></tr>
             <tr><td style="padding: 4px 0;"><strong>Miktar:</strong></td><td>${escapeHtml(talep.miktar)} ${escapeHtml(talep.birim)}</td></tr>
             <tr><td style="padding: 4px 0;"><strong>Teslimat İli:</strong></td><td>${escapeHtml(talep.teslimat_ili)}</td></tr>
+            ${teklifSatirlari
+              .filter(([, deger]) => deger)
+              .map(([ad, deger]) => `<tr><td style="padding: 4px 0;"><strong>${ad}:</strong></td><td>${escapeHtml(deger)}</td></tr>`)
+              .join("\n            ")}
           </table>
           <p style="font-size: 13px; color: #999;">Detaylar için panele giriş yapabilirsiniz.</p>
         </div>

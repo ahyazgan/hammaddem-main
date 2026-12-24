@@ -13,8 +13,8 @@ import { getFiyatBySlug } from "@/data/fiyatData";
 import HeroGorsel from "@/components/HeroGorsel";
 const fiyat = getFiyatBySlug("micir")!;
 const canonical = "https://hammaddem.co/malzeme/micir";
-const title = "Mıcır Fiyatları 2026 | Ton Fiyatı 200–450 TL";
-const description = "Mıcır ton fiyatı 2026: 200–450 TL/ton. Kırma taş, bazalt ve kireçtaşı mıcır; 1 kamyon mıcır fiyatı ve 11 ilde teslimat. İşinize özel teklif.";
+const title = "Mıcır Fiyatları 2026 | Ton Fiyatı 450–720 TL";
+const description = "Mıcır ton fiyatı 2026: 450–720 TL/ton. Kırma taş, bazalt ve kireçtaşı mıcır; 1 kamyon mıcır fiyatı ve 11 ilde teslimat. İşinize özel teklif.";
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { ArrowRight, Target, Eye, Users, Zap } from "lucide-react";
+import { SIRKET_UNVANI } from "@/lib/sirket";
 
 const degerler = [
   { icon: Target, title: "Misyon", desc: "Hammadde tedarik süreçlerini dijitalleştirerek sektörde şeffaflık ve verimlilik sağlamak." },
@@ -17,10 +18,10 @@ const Hakkimizda = () => (
   <>
     <Helmet>
       <title>Hakkımızda – Hammaddem | Hammadde Tedarik Platformu</title>
-      <meta name="description" content="Hammaddem, Yazgan Nakliye güvencesiyle silobas taşımacılığı ve hafriyat nakliyesini tek dijital platformda sunar. İstanbul merkezli ekibimizi tanıyın." />
+      <meta name="description" content="Hammaddem, silobas taşımacılığı ve hafriyat nakliyesini tek dijital platformda sunar. İstanbul merkezli ekibimizi tanıyın." />
       <link rel="canonical" href="https://hammaddem.co/hakkimizda" />
-      <meta property="og:title" content="Hakkımızda – Hammaddem | Yazgan Nakliye Kuruluşu" />
-      <meta property="og:description" content="Hammaddem, Yazgan Nakliye güvencesiyle silobas taşımacılığı ve hafriyat nakliyesini tek dijital platformda sunar." />
+      <meta property="og:title" content="Hakkımızda – Hammaddem | Yazgan Teknoloji Lojistik Kuruluşu" />
+      <meta property="og:description" content="Hammaddem, silobas taşımacılığı ve hafriyat nakliyesini tek dijital platformda sunar." />
       <meta property="og:url" content="https://hammaddem.co/hakkimizda" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://hammaddem.co/og/hakkimizda-filo.jpg" />
@@ -52,7 +53,7 @@ const Hakkimizda = () => (
                 hem alıcılara hem de taşıyıcılara değer yaratan bir ekosistem inşa etmektedir.
               </p>
               <p className="text-base text-txt-2 leading-[1.7]">
-                Hammaddem bir <strong>Yazgan Nakliyat</strong> kuruluşudur: masa başı bir aracı değil,
+                Hammaddem bir <strong>{SIRKET_UNVANI}</strong> kuruluşudur: masa başı bir aracı değil,
                 nakliye sektörünün içinden gelen bir işletmeyiz. Taşımalar kendi araç kapasitemiz ve
                 anlaşmalı taşıyıcı ağımızla yürütülür; işi hem ekrandan hem sahadan biliriz.
               </p>
@@ -72,7 +73,7 @@ const Hakkimizda = () => (
                   </div>
                   <div>
                     <p className="text-sm font-bold text-foreground">Sektörde Güven</p>
-                    <p className="text-xs text-txt-2">Yazgan Nakliyat Güvencesiyle</p>
+                    <p className="text-xs text-txt-2">Yazgan Teknoloji Lojistik Güvencesiyle</p>
                   </div>
                 </div>
               </div>

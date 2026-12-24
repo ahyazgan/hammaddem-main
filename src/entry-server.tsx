@@ -32,12 +32,14 @@ export function render(url: string): Promise<RenderResult> {
     const stream = renderToPipeableStream(app, {
       onAllReady() {
         const body = new PassThrough();
+        body.setEncoding("utf8");
         let html = "";
-        body.on("data", (chunk: Buffer) => {
-          html += chunk.toString();
+        body.on("data", (chunk: string) => {
+          html += chunk;
         });
         body.on("end", () => {
-          resolve({ html, helmet: helmetContext.helmet as HelmetServerState });
+          // React, 2 KB tamponun sonuna sığmayan Türkçe harften önce boş (NUL) bayt bırakabiliyor.
+          resolve({ html: html.split("\0").join(""), helmet: helmetContext.helmet as HelmetServerState });
         });
         stream.pipe(body);
       },

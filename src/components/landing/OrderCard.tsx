@@ -1,4 +1,5 @@
 import { useQuoteAnalytics } from "@/hooks/use-quote-analytics";
+import KvkkNotu from "@/components/KvkkNotu";
 import { useEffect, useId, useRef, useState } from "react";
 import { Package, Info, Smartphone, Clock3, Check, AlertCircle } from "lucide-react";
 import { BulkTruckIcon } from "@/components/brand/BrandIcon";
@@ -557,6 +558,7 @@ const OrderCard = () => {
                 {!loading && <Check size={16} aria-hidden="true" />}{loading ? "Gönderiliyor..." : "Talebi Gönder"}
               </button>
             </div>
+            <KvkkNotu />
             {failed && <QuoteFallback whatsappUrl={guestRequestWhatsappUrl(requestBody())} />}
           </div>
         )}

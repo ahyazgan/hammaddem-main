@@ -4,6 +4,8 @@
 // her yıl Ocak ayında meclis kararlarına göre güncellenmelidir.
 
 export const HAFRIYAT_FIYAT_GUNCELLEME = "Ağustos 2026";
+/** Döküm tarifeleri piyasa aralıklarından ayrı güncellenir. */
+export const DOKUM_GUNCELLEME = "Aralık 2026";
 export const HAFRIYAT_FIYAT_YIL = 2026;
 
 /* ---------------- m³ fiyatları (zemin türüne göre) ---------------- */
@@ -79,7 +81,7 @@ export const BOLGE_EGILIMLERI: BolgeEgilim[] = [
   { bolge: "Kocaeli", egilim: "orta", neden: "Gebze–İzmit hattında belediye sahaları yakın; OSB projelerinde hacim büyük." },
   { bolge: "Bursa", egilim: "orta", neden: "BURKENT sahaları m³ bazlı; Osmangazi sahası diğerlerinden pahalı." },
   { bolge: "Tekirdağ", egilim: "alt", neden: "Çorlu–Çerkezköy'de saha yakın, rekabet düşük, hacim yüksek." },
-  { bolge: "Ankara", egilim: "ust", neden: "ABB döküm bedeli 2025'te ton başına 160 TL+KDV'ye çıktı." },
+  { bolge: "Ankara", egilim: "ust", neden: "ABB döküm bedeli 2024'teki 60 TL'den 2026'da ton başına 100 TL+KDV'ye çıktı." },
 ];
 
 /* ---------------- Döküm ücretleri (il il) ---------------- */
@@ -106,19 +108,21 @@ export const DOKUM_UCRETLERI: DokumIl[] = [
     ad: "İstanbul",
     hafriyatPath: "/hafriyat/istanbul",
     ozet:
-      "İBB'nin 2026 çevre ücret tarifesinde hafriyat toprağı depolama bedeli ton başına 78 TL'ye, kamyon başına taşıma izin belgesi 655 TL'ye çıkarıldı. Resmî sahalar dolduğunda devreye giren özel lisanslı sahalar kamyon başına ücret alır; bu bedel İstanbul'da sefer fiyatının en değişken kalemidir.",
+      "İBB'nin 2026 ücret tarifesinde kantarlı sahalarda hafriyat depolama bedeli ton başına en fazla 210 TL, kamyon başına taşıma izin belgesi 1.415 TL'dir (KDV dahil). Resmî sahalar dolduğunda devreye giren özel lisanslı sahalar kamyon başına ücret alır; bu bedel İstanbul'da sefer fiyatının en değişken kalemidir.",
     kalemler: [
-      { kalem: "Hafriyat toprağı depolama (kantarlı saha)", ucret: "78", birim: "TL / ton", not: "2025'te 38 TL idi; Aralık 2025 meclis teklifi" },
-      { kalem: "Hafriyat toprağı geçici depolama", ucret: "2,18", birim: "TL / m³", not: "Önceki yıl 1,72 TL" },
-      { kalem: "Taşıma izin belgesi (kamyon başına)", ucret: "655", birim: "TL / kamyon", not: "Önceki yıl 522 TL" },
+      { kalem: "Hafriyat toprağı depolama (kantarlı saha)", ucret: "210", birim: "TL / ton", not: "İBB 2026 tarifesi, azami bedel, KDV dahil" },
+      { kalem: "Kantarsız saha – 10–14 m³ araç", ucret: "5.387", birim: "TL / araç", not: "İBB 2026 tarifesi, azami bedel, KDV dahil" },
+      { kalem: "Kantarsız saha – 14 m³ üstü araç", ucret: "5.771", birim: "TL / araç", not: "İBB 2026 tarifesi, azami bedel, KDV dahil" },
+      { kalem: "Hafriyat toprağı geçici depolama", ucret: "9", birim: "TL / m³", not: "İBB 2026 tarifesi, KDV dahil" },
+      { kalem: "Taşıma izin belgesi (kamyon başına)", ucret: "1.415", birim: "TL / kamyon", not: "İBB 2026 tarifesi, KDV dahil" },
       { kalem: "İnert atık III. sınıf depolama (Odayeri, Kömürcüoda)", ucret: "570", birim: "TL / ton", not: "İBB Çevre 2026 EK-2 tarifesi, KDV dahil" },
       { kalem: "Özel lisanslı sahalar (kamyon başı)", ucret: "1.200 – 3.500", birim: "TL / kamyon", not: "Sektör yayınları, 2026; sahaya ve kamyon tipine göre" },
     ],
     sahalar: ["Odayeri (Eyüpsultan)", "Kömürcüoda (Şile)", "Silivri ve Çatalca özel sahaları", "Arnavutköy / Hadımköy sahaları", "Ömerli ve Tuzla (Anadolu yakası)"],
     kaynaklar: [
+      { ad: "İBB Çevre Koruma Şube Müdürlüğü – 2026 Yılı Ücret Tarifesi", url: "https://uploads.ibb.istanbul/uploads/Cevre_Koruma_Sube_Mueduerluegue_eb8631db46.pdf", tarih: "Aralık 2025" },
       { ad: "İBB Çevre Koruma 2026 Ücret Tarifesi (EK-2)", url: "https://cevre.ibb.istanbul/wp-content/uploads/2025/12/EK2-Ucret-Tarifesi.pdf", tarih: "Aralık 2025" },
       { ad: "İSTAÇ – Hafriyat Toprağı Yönetimi", url: "https://istac.istanbul/faaliyet-alanlarimiz/atik-yonetimi/hafriyat-topragi-yonetimi", tarih: "2026" },
-      { ad: "Haber7 – İstanbul hafriyat depolama ücretlerine zam", url: "https://www.haber7.com/guncel/haber/3424740-istanbulda-hafriyat-depolama-ucretlerine-yuzde-449a-varan-oranda-zam-yapildi", tarih: "Aralık 2025" },
     ],
   },
   {
@@ -126,18 +130,17 @@ export const DOKUM_UCRETLERI: DokumIl[] = [
     ad: "Ankara",
     hafriyatPath: "/hafriyat/ankara",
     ozet:
-      "Ankara Büyükşehir Belediyesi döküm bedelini 2023'te 6 TL, 2024'te 60 TL, 2025'te 160 TL/ton + KDV olarak belirledi. Sektör temsilcileri bir kamyon hafriyat için sahaya 5.000 TL civarı ödendiğini aktarıyor; bu nedenle Ankara'da döküm bedeli sefer fiyatının içinde en büyük paydır.",
+      "Ankara Büyükşehir Belediyesi döküm bedelini 2023'te 6 TL, 2024'te 60 TL, Aralık 2025'te 160 TL/ton + KDV olarak belirledi; Ocak 2026 meclis kararıyla bedel 100 TL/ton + KDV'ye indirildi. Döküm bedeli Ankara'da sefer fiyatının önemli bir kalemidir.",
     kalemler: [
-      { kalem: "Hafriyat toprağı / yıkıntı atığı döküm bedeli", ucret: "160 (+KDV ≈ 192)", birim: "TL / ton", not: "ABB Meclis kararı, 2025" },
+      { kalem: "Hafriyat toprağı / yıkıntı atığı döküm bedeli", ucret: "100 (+KDV = 120)", birim: "TL / ton", not: "ABB Meclis kararı, Ocak 2026" },
       { kalem: "Taşıma izin belgesi (araç başına)", ucret: "2.250 (+KDV)", birim: "TL / araç", not: "Hafriyat toprağı, inşaat ve yıkıntı atıkları" },
       { kalem: "Pikap / kamyonet (araç başına)", ucret: "800 (+KDV)", birim: "TL / araç" },
       { kalem: "Traktör (araç başına)", ucret: "320 (+KDV)", birim: "TL / araç" },
-      { kalem: "Sektörün aktardığı kamyon başı toplam ödeme", ucret: "≈ 5.000", birim: "TL / kamyon", not: "Hafriyatçılar derneği açıklaması, 2026" },
     ],
     sahalar: ["Mamak", "Gölbaşı", "Etimesgut", "Sincan"],
     kaynaklar: [
       { ad: "İnşaat Deryası – Ankara'da hafriyat döküm ücreti 2,5 kat arttı", url: "https://www.insaatderyasi.com/ankarada-hafriyat-dokum-ucreti-2-5-kat-artti-30381h.htm", tarih: "2025" },
-      { ad: "Sabah – Ankara'da hafriyatçılardan ABB'ye tepki", url: "https://www.sabah.com.tr/yasam/ankarada-hafriyatcilardan-abbye-tepki-yuzde-100-zam-sifir-hizmet-7532581", tarih: "2026" },
+      { ad: "Haber Ankara – ABB Meclisi hafriyat döküm ücretini düşürdü", url: "https://www.haberankara.com/ankara-buyuksehir-belediyesi/abb-meclisi-karar-aldi-ankarada-hafriyat-dokum-ucreti-dusuruldu-308397", tarih: "Ocak 2026" },
     ],
   },
   {
@@ -187,13 +190,14 @@ export const DOKUM_UCRETLERI: DokumIl[] = [
     ad: "Kocaeli",
     hafriyatPath: "/hafriyat/kocaeli",
     ozet:
-      "Kocaeli Büyükşehir Belediyesi döküm sahalarını ve ücret tarifesini 'Hafriyat Bertaraf Hizmeti' sayfasında yıllık gelir tarifesiyle yayımlar; Gebze–İzmit hattında sahalar şantiyelere yakın olduğu için sefer maliyeti İstanbul'a göre düşüktür. Güncel kamyon başı bedel için belediye tarifesine bakın; tekliflerimizde döküm dahil net fiyat veriyoruz.",
+      "Kocaeli Büyükşehir Belediyesi döküm sahalarını ve ücret tarifesini 'Hafriyat Bertaraf Hizmeti' sayfasında yıllık gelir tarifesiyle yayımlar; Gebze–İzmit hattında sahalar şantiyelere yakın olduğu için sefer maliyeti İstanbul'a göre düşüktür. 2027 tarifesinde dolgu sahasına bertaraf bedeli ton başına 110 TL + KDV olarak belirlendi; tekliflerimizde döküm dahil net fiyat veriyoruz.",
     kalemler: [
-      { kalem: "Döküm bedeli", ucret: "Belediye gelir tarifesi", birim: "ton / araç", not: "KBB yıllık gelir tarifesi (PDF) ile belirlenir" },
+      { kalem: "Dolgu sahasında hafriyat bertarafı (2027)", ucret: "110 (+KDV)", birim: "TL / ton", not: "KBB 2027 gelir tarifesi, Aralık 2026 meclisi" },
     ],
     sahalar: ["Gebze bölgesi sahaları", "İzmit – Alikahya", "Körfez", "Dilovası (İZAYDAŞ, belirli atıklar)"],
     kaynaklar: [
       { ad: "Kocaeli Büyükşehir – Hafriyat Bertaraf Hizmeti", url: "https://www.kocaeli.bel.tr/hizmet/hafriyat-bertaraf-hizmeti-159.html", tarih: "2026" },
+      { ad: "Çağdaş Kocaeli – Kocaeli 2027 gelir tarifesi", url: "https://www.cagdaskocaeli.com.tr/haber/29352652/kocaeli-2027-sanayi-liman-cimento-gubre-hafriyat-ucretleri-zam", tarih: "Aralık 2026" },
       { ad: "KBB Belediye Vergi ve Ücret Tarifeleri", url: "https://www.kocaeli.bel.tr/belediye-vergi-ve-ucret-tarifeleri.html", tarih: "2026" },
     ],
   },
@@ -256,7 +260,7 @@ export const FIYAT_FAQ = [
   },
   {
     q: "Fiyatlar neden ile göre değişiyor?",
-    a: "Belediyelerin döküm tarifeleri (İstanbul 78 TL/ton, Ankara 160 TL/ton+KDV, İzmir 125 TL/ton, Bursa 235–500 TL/m³) ve sahaya mesafe farklıdır. Tekirdağ ve Kocaeli'de sahalar yakın olduğu için sefer maliyeti daha düşüktür.",
+    a: "Belediyelerin döküm tarifeleri (İstanbul 210 TL/ton, Ankara 100 TL/ton+KDV, İzmir 125 TL/ton, Bursa 235–500 TL/m³) ve sahaya mesafe farklıdır. Tekirdağ ve Kocaeli'de sahalar yakın olduğu için sefer maliyeti daha düşüktür.",
   },
 ];
 
@@ -358,7 +362,7 @@ export const HAFRIYAT_BELGELERI: BelgeKalemi[] = [
     kim: "Taşımayı yapan araç sahibi (nakliyeci)",
     nereden: "Büyükşehir belediyesi çevre koruma birimi",
     aciklama:
-      "Araç başına düzenlenir ve yıllık ücrete tabidir (İstanbul 2026 tarifesinde kamyon başına 655 TL). Belgesiz araçla taşıma, hem şoföre hem atığın sahibine ceza doğurur.",
+      "Araç başına düzenlenir ve ücrete tabidir (İstanbul 2026 tarifesinde 2 yıl geçerli belge için kamyon başına 1.415 TL). Belgesiz araçla taşıma, hem şoföre hem atığın sahibine ceza doğurur.",
   },
   {
     belge: "Hafriyat Toprağı ve İnşaat-Yıkıntı Atıkları Taşıma ve Kabul Belgesi",
@@ -424,15 +428,15 @@ export interface DolguKalemi {
 
 export const DOLGU_FIYATLARI: DolguKalemi[] = [
   { malzeme: "Dolgu toprağı", kullanim: "Kot yükseltme, bahçe ve peyzaj dolgusu; taşıma ağırlıklı fiyat.", min: 150, max: 400 },
-  { malzeme: "Stabilize (kırma taş)", kullanim: "Yol altyapısı, temel altı ve saha dolgusu; sıkışma performansı yüksek.", min: 150, max: 350 },
+  { malzeme: "Stabilize (kırma taş)", kullanim: "Yol altyapısı, temel altı ve saha dolgusu; sıkışma performansı yüksek.", min: 350, max: 550 },
   { malzeme: "Tuvenan", kullanim: "Ocaktan elenmemiş karışık malzeme; kalın dolgu tabakalarında ekonomik.", min: 150, max: 300 },
-  { malzeme: "Kırmataş / mıcır dolgu", kullanim: "Drenaj tabakası ve zemin iyileştirmede; granülometriye göre seçilir.", min: 200, max: 450 },
+  { malzeme: "Kırmataş / mıcır dolgu", kullanim: "Drenaj tabakası ve zemin iyileştirmede; granülometriye göre seçilir.", min: 450, max: 720 },
 ];
 
 export const DOLGU_FAQ = [
   {
     q: "Dolgu toprağı fiyatı ne kadar?",
-    a: "2026'da dolgu toprağı ton başına 150–400 TL, stabilize 150–350 TL, tuvenan 150–300 TL aralığındadır. Bu malzemelerde fiyatın büyük kısmı nakliyedir; ocak veya kaynak sahaya ne kadar yakınsa maliyet o kadar düşer.",
+    a: "2026'da dolgu toprağı ton başına 150–400 TL, stabilize 350–550 TL, tuvenan 150–300 TL aralığındadır. Bu malzemelerde fiyatın büyük kısmı nakliyedir; ocak veya kaynak sahaya ne kadar yakınsa maliyet o kadar düşer.",
   },
   {
     q: "Kazıdan çıkan toprağı dolguda kullanabilir miyim?",
