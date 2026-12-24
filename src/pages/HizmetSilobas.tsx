@@ -65,7 +65,7 @@ const HizmetSilobas = () => {
       name: "Hammaddem",
       url: "https://hammaddem.co",
       telephone: "+905393308617",
-      email: "hammaddem@outlook.com",
+      email: "info@hammaddem.co",
     },
     areaServed: "TR",
     serviceType: "Logistics",

@@ -44,7 +44,7 @@ const Index = () => {
           "url": "https://hammaddem.co",
           "logo": "https://hammaddem.co/favicon.png",
           "telephone": "+905393308617",
-          "email": "hammaddem@outlook.com",
+          "email": "info@hammaddem.co",
           "foundingDate": "1997-01-01",
           "address": {
             "@type": "PostalAddress",
