@@ -8,6 +8,10 @@ verify_jwt = false
 [functions.talep-bildirim]
 verify_jwt = true
 
+# Taşıyıcı başvurusu ve iletişim mesajı bildirimi: formlar oturumsuz, handler yalnızca yeni kayıtları duyurur.
+[functions.form-bildirim]
+verify_jwt = false
+
 # Teklif maili yalnızca admin panelinden tetiklenir; JWT + admin rolü kontrolü şart.
 [functions.send-teklif-email]
 verify_jwt = true

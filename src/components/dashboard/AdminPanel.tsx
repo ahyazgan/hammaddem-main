@@ -4,6 +4,8 @@ import { toast } from "@/hooks/use-toast";
 import AdminStats from "./admin/AdminStats";
 import AdminTalepler, { type Talep } from "./admin/AdminTalepler";
 import AdminUsers from "./admin/AdminUsers";
+import AdminTasiyicilar from "./admin/AdminTasiyicilar";
+import AdminMesajlar from "./admin/AdminMesajlar";
 
 interface Profile {
   user_id: string;
@@ -15,6 +17,8 @@ interface Profile {
 const tabs = [
   { id: "stats", label: "📊 Özet", mobileLabel: "📊" },
   { id: "talepler", label: "📦 Talepler", mobileLabel: "📦" },
+  { id: "tasiyicilar", label: "🚛 Taşıyıcılar", mobileLabel: "🚛" },
+  { id: "mesajlar", label: "✉ Mesajlar", mobileLabel: "✉" },
   { id: "users", label: "👥 Kullanıcılar", mobileLabel: "👥" },
   { id: "settings", label: "⚙ Ayarlar", mobileLabel: "⚙" },
 ];
@@ -127,6 +131,8 @@ const AdminPanel = () => {
           {activeTab === "talepler" && (
             <AdminTalepler talepler={talepler} misafirTalepler={misafirTalepler} profiles={profiles} onRefresh={fetchAll} />
           )}
+          {activeTab === "tasiyicilar" && <AdminTasiyicilar />}
+          {activeTab === "mesajlar" && <AdminMesajlar />}
           {activeTab === "users" && <AdminUsers />}
           {activeTab === "settings" && (
             <div className="p-4 lg:p-6 overflow-y-auto">

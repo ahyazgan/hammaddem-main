@@ -6,6 +6,7 @@ import Footer from "@/components/landing/Footer";
 import { Truck, TrendingUp, Shield, Clock, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyForm } from "@/lib/form-notify";
 import { formatPhone, isValidPhone, cleanPhone } from "@/utils/phone";
 
 const avantajlar = [
@@ -41,13 +42,16 @@ const TasiyiciOlun = () => {
     }
     setLoading(true);
     try {
+      const id = crypto.randomUUID();
       const { error } = await supabase.from("tasiyici_basvurulari").insert({
+        id,
         ad_soyad: form.ad,
         telefon: cleanPhone(form.telefon),
         arac_tipi: form.aracTipi,
         plaka: form.plaka,
       });
       if (error) throw error;
+      notifyForm("tasiyici", id);
       toast.success("Başvurunuz alındı! En kısa sürede sizinle iletişime geçeceğiz.");
       setForm({ ad: "", telefon: "", aracTipi: "", plaka: "" });
     } catch {
