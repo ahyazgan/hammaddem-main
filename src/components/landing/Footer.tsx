@@ -19,8 +19,8 @@ const Footer = () => {
             <a href="tel:+905393308617" className="flex items-center gap-2 text-[13px] text-txt-2 no-underline hover:text-primary transition-colors">
               <Phone size={16} aria-hidden="true" className="text-primary shrink-0" /> +90 (539) 330 8617
             </a>
-            <a href="mailto:hammaddem@outlook.com" className="flex items-center gap-2 text-[13px] text-txt-2 no-underline hover:text-primary transition-colors">
-              <Mail size={16} aria-hidden="true" className="text-primary shrink-0" /> hammaddem@outlook.com
+            <a href="mailto:info@hammaddem.co" className="flex items-center gap-2 text-[13px] text-txt-2 no-underline hover:text-primary transition-colors">
+              <Mail size={16} aria-hidden="true" className="text-primary shrink-0" /> info@hammaddem.co
             </a>
             <span className="flex items-center gap-2 text-[13px] text-txt-2">
               <MapPin size={16} aria-hidden="true" className="text-primary shrink-0" /> İstanbul, Türkiye
