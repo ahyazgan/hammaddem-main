@@ -1,3 +1,5 @@
+import { FIYAT_YILINDA } from "@/lib/yil";
+
 // Hafriyat fiyat, döküm ücreti ve kamyon kapasitesi verileri.
 // Fiyat aralıkları sektör yayınlarından derlenmiş PİYASA aralıklarıdır; Hammaddem'in
 // kendi teklifleri işe özeldir. Belediye tarifeleri kaynak ve tarihleriyle verilmiştir —
@@ -6,7 +8,6 @@
 export const HAFRIYAT_FIYAT_GUNCELLEME = "Ağustos 2026";
 /** Döküm tarifeleri piyasa aralıklarından ayrı güncellenir. */
 export const DOKUM_GUNCELLEME = "Aralık 2026";
-export const HAFRIYAT_FIYAT_YIL = 2026;
 
 /* ---------------- m³ fiyatları (zemin türüne göre) ---------------- */
 export interface M3Fiyat {
@@ -243,7 +244,7 @@ export const KAMYON_KAYNAKLARI = [
 /* ---------------- SSS ---------------- */
 export const FIYAT_FAQ = [
   {
-    q: "Hafriyat m³ fiyatı 2026'da ne kadar?",
+    q: `Hafriyat m³ fiyatı ${FIYAT_YILINDA} ne kadar?`,
     a: "Piyasada yumuşak toprak için 120–180 TL/m³, karışık zemin için 180–260 TL/m³, kayalık zemin için 260–400 TL/m³ aralığı görülüyor. Döküm ücreti ve KDV bu aralıklara dahil değildir; İstanbul'da döküm mesafesi fiyatı belirgin biçimde değiştirir.",
   },
   {
@@ -328,7 +329,7 @@ export const MOLOZ_TIPLERI = [
 export const MOLOZ_FAQ = [
   {
     q: "Moloz taşıma ücreti ne kadar?",
-    a: "2026'da kamyonla moloz taşıma 3.000–7.500 TL, çuval bazlı taşıma 90–180 TL/çuval, moloz konteyneri 5.000–11.000 TL aralığındadır. Döküm sahası bedeli sefer başına 1.200–3.500 TL olarak ayrıca hesaplanır.",
+    a: `${FIYAT_YILINDA} kamyonla moloz taşıma 3.000–7.500 TL, çuval bazlı taşıma 90–180 TL/çuval, moloz konteyneri 5.000–11.000 TL aralığındadır. Döküm sahası bedeli sefer başına 1.200–3.500 TL olarak ayrıca hesaplanır.`,
   },
   {
     q: "Moloz nereye dökülür?",
@@ -436,7 +437,7 @@ export const DOLGU_FIYATLARI: DolguKalemi[] = [
 export const DOLGU_FAQ = [
   {
     q: "Dolgu toprağı fiyatı ne kadar?",
-    a: "2026'da dolgu toprağı ton başına 150–400 TL, stabilize 350–550 TL, tuvenan 150–300 TL aralığındadır. Bu malzemelerde fiyatın büyük kısmı nakliyedir; ocak veya kaynak sahaya ne kadar yakınsa maliyet o kadar düşer.",
+    a: `${FIYAT_YILINDA} dolgu toprağı ton başına 150–400 TL, stabilize 350–550 TL, tuvenan 150–300 TL aralığındadır. Bu malzemelerde fiyatın büyük kısmı nakliyedir; ocak veya kaynak sahaya ne kadar yakınsa maliyet o kadar düşer.`,
   },
   {
     q: "Kazıdan çıkan toprağı dolguda kullanabilir miyim?",
@@ -486,7 +487,7 @@ export const TEMEL_KAZI_OZEL_DURUMLAR = [
 export const TEMEL_KAZI_FAQ = [
   {
     q: "Temel kazısı m³ birim fiyatı ne kadar?",
-    a: "2026'da yumuşak toprakta 120–180 TL/m³, karışık zeminde 180–260 TL/m³, kayalık zeminde 260–400 TL/m³ aralığı görülüyor. Döküm sahası bedeli ve KDV ayrıdır; iksa gereken işlerde fiyat ayrıca hesaplanır.",
+    a: `${FIYAT_YILINDA} yumuşak toprakta 120–180 TL/m³, karışık zeminde 180–260 TL/m³, kayalık zeminde 260–400 TL/m³ aralığı görülüyor. Döküm sahası bedeli ve KDV ayrıdır; iksa gereken işlerde fiyat ayrıca hesaplanır.`,
   },
   {
     q: "Temel kazısı kaç gün sürer?",

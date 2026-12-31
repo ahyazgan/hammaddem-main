@@ -14,25 +14,25 @@ const path = require('path');
 const BASE_URL = 'https://hammaddem.co';
 const ROUTES = [
   // Ana sayfalar
-  { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: '2026-12-25' },
   { path: '/hammadde', priority: '0.9', changefreq: 'monthly' },
-  { path: '/fiyatlar', priority: '0.9', changefreq: 'weekly', lastmod: '2026-08-17' },
+  { path: '/fiyatlar', priority: '0.9', changefreq: 'weekly', lastmod: '2026-12-25' },
 
   // Teklif ve hafriyat sayfaları
   { path: '/teklif-al', priority: '0.9', changefreq: 'weekly' },
   { path: '/hafriyat', priority: '0.9', changefreq: 'weekly' },
-  { path: '/hafriyat/fiyatlar', priority: '0.9', changefreq: 'weekly', lastmod: '2026-08-25' },
+  { path: '/hafriyat/fiyatlar', priority: '0.9', changefreq: 'weekly', lastmod: '2026-12-25' },
   { path: '/hafriyat/hesaplama', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-25' },
   { path: '/hafriyat/temel-kazisi', priority: '0.9', changefreq: 'monthly', lastmod: '2026-08-26' },
-  { path: '/hafriyat/moloz-tasima', priority: '0.9', changefreq: 'monthly', lastmod: '2026-08-26' },
-  { path: '/hafriyat/dolgu-malzemesi', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-26' },
+  { path: '/hafriyat/moloz-tasima', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/hafriyat/dolgu-malzemesi', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/hafriyat/yikim-sonrasi-hafriyat', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-26' },
 
   // Hafriyat rehberleri (bilgi niyetli sorgular → hizmet sayfalarına köprü)
-  { path: '/rehber/hafriyat-dokum-ucretleri', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-25' },
+  { path: '/rehber/hafriyat-dokum-ucretleri', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/rehber/hafriyat-kamyonu-kac-m3', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-25' },
-  { path: '/rehber/moloz-nereye-dokulur', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-26' },
-  { path: '/rehber/hafriyat-tasima-izin-belgesi', priority: '0.8', changefreq: 'monthly', lastmod: '2026-08-26' },
+  { path: '/rehber/moloz-nereye-dokulur', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/rehber/hafriyat-tasima-izin-belgesi', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/rehber/hafriyat-fiyat-teklifi-ornegi', priority: '0.7', changefreq: 'monthly', lastmod: '2026-08-26' },
   { path: '/rehber/hafriyat-topragi-yonetmeligi', priority: '0.6', changefreq: 'yearly', lastmod: '2026-08-26' },
   { path: '/rehber/hafriyat-nedir', priority: '0.6', changefreq: 'yearly', lastmod: '2026-08-26' },
@@ -42,9 +42,9 @@ const ROUTES = [
   { path: '/hizmetler/hafriyat-nakliyesi', priority: '0.8', changefreq: 'monthly' },
 
   // Kurumsal sayfalar
-  { path: '/hakkimizda', priority: '0.7', changefreq: 'monthly' },
-  { path: '/iletisim', priority: '0.7', changefreq: 'monthly' },
-  { path: '/tasiyici-olun', priority: '0.7', changefreq: 'monthly' },
+  { path: '/hakkimizda', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/iletisim', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/tasiyici-olun', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/sss', priority: '0.6', changefreq: 'monthly' },
   // noindex: kullanıcının kendi talebini sorguladığı araç sayfası, arama sonucu değeri yok
   { path: '/talep-takip', priority: '0.6', changefreq: 'monthly', sitemap: false },
@@ -52,20 +52,20 @@ const ROUTES = [
   // Yasal sayfalar
   { path: '/kullanim-kosullari', priority: '0.3', changefreq: 'yearly' },
   { path: '/gizlilik-politikasi', priority: '0.3', changefreq: 'yearly' },
-  { path: '/kvkk', priority: '0.3', changefreq: 'yearly' },
+  { path: '/kvkk', priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-25' },
   { path: '/cerez-politikasi', priority: '0.3', changefreq: 'yearly' },
   
   // Malzeme sayfaları
-  { path: '/malzeme/cimento', priority: '0.9', changefreq: 'monthly' },
+  { path: '/malzeme/cimento', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/malzeme/kalsit', priority: '0.9', changefreq: 'monthly' },
   { path: '/malzeme/kirec', priority: '0.9', changefreq: 'monthly' },
   { path: '/malzeme/alci', priority: '0.9', changefreq: 'monthly' },
   { path: '/malzeme/mermer-tozu', priority: '0.9', changefreq: 'monthly' },
   { path: '/malzeme/ucucu-kul', priority: '0.9', changefreq: 'monthly' },
-  { path: '/malzeme/kum', priority: '0.9', changefreq: 'monthly' },
-  { path: '/malzeme/cakil', priority: '0.9', changefreq: 'monthly' },
-  { path: '/malzeme/micir', priority: '0.9', changefreq: 'monthly' },
-  { path: '/malzeme/stabilize', priority: '0.9', changefreq: 'monthly' },
+  { path: '/malzeme/kum', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/malzeme/cakil', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/malzeme/micir', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
+  { path: '/malzeme/stabilize', priority: '0.9', changefreq: 'monthly', lastmod: '2026-12-25' },
   
   // Bölge sayfaları
   { path: '/hizmet-bolgeleri/istanbul', priority: '0.8', changefreq: 'monthly' },
@@ -73,8 +73,8 @@ const ROUTES = [
   { path: '/hizmet-bolgeleri/izmir', priority: '0.8', changefreq: 'monthly' },
   { path: '/hizmet-bolgeleri/bursa', priority: '0.8', changefreq: 'monthly' },
   { path: '/hizmet-bolgeleri/kocaeli', priority: '0.8', changefreq: 'monthly' },
-  { path: '/hizmet-bolgeleri/tekirdag', priority: '0.8', changefreq: 'monthly' },
-  { path: '/hizmet-bolgeleri/sakarya', priority: '0.8', changefreq: 'monthly' },
+  { path: '/hizmet-bolgeleri/tekirdag', priority: '0.8', changefreq: 'monthly', lastmod: '2027-01-01' },
+  { path: '/hizmet-bolgeleri/sakarya', priority: '0.8', changefreq: 'monthly', lastmod: '2027-01-01' },
   { path: '/hizmet-bolgeleri/yalova', priority: '0.8', changefreq: 'monthly' },
   { path: '/hizmet-bolgeleri/balikesir', priority: '0.8', changefreq: 'monthly' },
   { path: '/hizmet-bolgeleri/canakkale', priority: '0.8', changefreq: 'monthly' },
@@ -95,8 +95,10 @@ const HAFRIYAT_ISTANBUL_ILCELER = [
   'bahcelievler', 'sile',
 ];
 
+// Döküm ücreti verisi değişen iller (hafriyatFiyatData.ts DOKUM_UCRETLERI)
+const DOKUM_DEGISEN_ILLER = { istanbul: '2026-12-25', ankara: '2026-12-25', kocaeli: '2026-12-25' };
 HAFRIYAT_ILLER.forEach(il => {
-  ROUTES.push({ path: `/hafriyat/${il}`, priority: '0.8', changefreq: 'weekly' });
+  ROUTES.push({ path: `/hafriyat/${il}`, priority: '0.8', changefreq: 'weekly', lastmod: DOKUM_DEGISEN_ILLER[il] });
 });
 HAFRIYAT_ISTANBUL_ILCELER.forEach(ilce => {
   ROUTES.push({ path: `/hafriyat/istanbul/${ilce}`, priority: '0.7', changefreq: 'weekly' });
@@ -106,6 +108,9 @@ HAFRIYAT_ISTANBUL_ILCELER.forEach(ilce => {
 const MALZEMELER = ['cimento', 'kalsit', 'kirec', 'alci', 'mermer-tozu', 'ucucu-kul', 'kum', 'cakil', 'micir', 'stabilize'];
 const SEHIRLER = ['istanbul', 'ankara', 'izmir', 'bursa', 'kocaeli'];
 
+// Fiyat aralığı değişen malzemeler (fiyatData.ts) — il sayfaları da aynı fiyatı gösterir
+const FIYATI_DEGISENLER = { cimento: '2026-12-25', kum: '2026-12-25', cakil: '2026-12-25', micir: '2026-12-25', stabilize: '2026-12-25' };
+
 // Kombinasyon sayfalarını ekle
 MALZEMELER.forEach(malzeme => {
   SEHIRLER.forEach(sehir => {
@@ -113,6 +118,7 @@ MALZEMELER.forEach(malzeme => {
       path: `/malzeme/${malzeme}/${sehir}`,
       priority: '0.7',
       changefreq: 'monthly',
+      lastmod: FIYATI_DEGISENLER[malzeme],
     });
   });
 });

@@ -152,7 +152,7 @@ const BolgeTekirdag = () => {
             <p className="text-sm text-txt-2 mb-8 max-w-[520px]">Detay ve fiyat için malzeme sayfasına tıklayın, Tekirdağ&apos;a özel teklif alın.</p>
             <div className="flex flex-wrap gap-2.5">
               {MALZEME_ROUTES.map((m) => (
-                <Link key={m.path} to={`/malzeme/${m.path.split("/").pop()}/tekirdag`} className="px-4 py-2 rounded-full text-sm font-medium bg-background border border-border hover:border-accent-border hover:text-primary transition-colors no-underline">
+                <Link key={m.path} to={m.path} className="px-4 py-2 rounded-full text-sm font-medium bg-background border border-border hover:border-accent-border hover:text-primary transition-colors no-underline">
                   Tekirdağ — {m.label}
                 </Link>
               ))}

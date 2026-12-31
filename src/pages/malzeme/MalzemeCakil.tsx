@@ -11,10 +11,11 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const fiyat = getFiyatBySlug("cakil")!;
 const canonical = "https://hammaddem.co/malzeme/cakil";
-const title = "Çakıl Fiyatları 2026 | Ton Fiyatı 450–700 TL";
-const description = "Çakılın tonu ne kadar? Dere çakılı, ince ve iri çakıl 450–700 TL/ton (2026). 11 ilde damperli araçla hızlı teslimat. İşinize özel ücretsiz teklif alın.";
+const title = `Çakıl Fiyatları ${FIYAT_YILI} | Ton Fiyatı 450–700 TL`;
+const description = `Çakılın tonu ne kadar? Dere çakılı, ince ve iri çakıl 450–700 TL/ton (${FIYAT_YILI}). 11 ilde damperli araçla hızlı teslimat. İşinize özel ücretsiz teklif alın.`;
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },
@@ -88,7 +89,7 @@ const MalzemeCakil = () => {
                   Malzeme
                 </span>
                 <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  Çakıl Fiyatları 2026 — Ton ve Kamyon Fiyatı
+                  Çakıl Fiyatları {FIYAT_YILI} — Ton ve Kamyon Fiyatı
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   Toptan çakıl satış ve teslimatı. İnce çakıl, iri çakıl, dere çakılı çeşitleri. 11 ilde hızlı teslimat, ton bazında çakıl fiyatı için online teklif alın.

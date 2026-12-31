@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calculator, Coins, Truck, BookOpen, Shovel, Trash2, MapPin } from "lucide-react";
+import { FIYAT_YILI } from "@/lib/yil";
 
 /**
  * Hafriyat kümesindeki sayfaları birbirine bağlayan iç link şeridi.
@@ -9,7 +10,7 @@ const HAFRIYAT_KAYNAKLAR = [
   {
     path: "/hafriyat/fiyatlar",
     icon: Coins,
-    baslik: "Hafriyat Fiyatları 2026",
+    baslik: `Hafriyat Fiyatları ${FIYAT_YILI}`,
     desc: "m³ fiyatı, kamyon sefer ücreti ve il farkları — güncel tablo.",
   },
   {
@@ -21,7 +22,7 @@ const HAFRIYAT_KAYNAKLAR = [
   {
     path: "/rehber/hafriyat-dokum-ucretleri",
     icon: BookOpen,
-    baslik: "Döküm Ücretleri 2026",
+    baslik: `Döküm Ücretleri ${FIYAT_YILI}`,
     desc: "İstanbul, Ankara, Bursa, İzmir, Kocaeli döküm sahası bedelleri.",
   },
   {

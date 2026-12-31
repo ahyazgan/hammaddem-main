@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import logo from "@/assets/logo.svg";
+import { FIYAT_YILI } from "@/lib/yil";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -51,7 +52,7 @@ const Navbar = () => {
               Hafriyat İşleri
             </Link>
             <Link to="/hafriyat/fiyatlar" role="menuitem" className="block px-4 py-2.5 text-[13px] text-foreground no-underline hover:bg-off transition-colors">
-              Hafriyat Fiyatları 2026
+              Hafriyat Fiyatları {FIYAT_YILI}
             </Link>
             <Link to="/hafriyat/hesaplama" role="menuitem" className="block px-4 py-2.5 text-[13px] text-foreground no-underline hover:bg-off transition-colors">
               Hafriyat Hesaplama
@@ -117,7 +118,7 @@ const Navbar = () => {
               Hafriyat İşleri
             </Link>
             <Link to="/hafriyat/fiyatlar" onClick={() => setOpen(false)} className="text-[14px] text-foreground py-2 px-3 rounded-lg no-underline hover:bg-off transition-colors">
-              Hafriyat Fiyatları 2026
+              Hafriyat Fiyatları {FIYAT_YILI}
             </Link>
             <Link to="/hafriyat/hesaplama" onClick={() => setOpen(false)} className="text-[14px] text-foreground py-2 px-3 rounded-lg no-underline hover:bg-off transition-colors">
               Hafriyat Hesaplama

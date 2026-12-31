@@ -11,10 +11,11 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const fiyat = getFiyatBySlug("alci")!;
 const canonical = "https://hammaddem.co/malzeme/alci";
-const title = "Alçı Fiyatları 2026 | Ton Fiyatı ve Silobas Teslimat";
-const description = "Alçı ton fiyatı 2026: 3.000–6.000 TL/ton. Yapı alçısı, sıva alçısı ve sanayi alçısı; silobas ve big-bag teslimat. İşinize özel teklif.";
+const title = `Alçı Fiyatları ${FIYAT_YILI} | Ton Fiyatı ve Silobas Teslimat`;
+const description = `Alçı ton fiyatı ${FIYAT_YILI}: 3.000–6.000 TL/ton. Yapı alçısı, sıva alçısı ve sanayi alçısı; silobas ve big-bag teslimat. İşinize özel teklif.`;
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },
@@ -88,7 +89,7 @@ const MalzemeAlci = () => {
                   Malzeme
                 </span>
                 <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  Alçı Fiyatları 2026 — Ton Fiyatı ve Teslimat
+                  Alçı Fiyatları {FIYAT_YILI} — Ton Fiyatı ve Teslimat
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   Alçı silobas taşımacılığı ve toptan alçı tedariği. İnşaat alçısı, sanayi alçısı çeşitleri. 11 ilde hızlı teslimat, ton bazında alçı fiyatı için online teklif alın.

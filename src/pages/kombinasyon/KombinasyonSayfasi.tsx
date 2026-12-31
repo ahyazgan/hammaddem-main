@@ -10,6 +10,7 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const MALZEME_ETIKET: Record<string, string> = {
   cimento: "Çimento",
   kum: "Kum",
@@ -145,7 +146,7 @@ const KombinasyonSayfasi = ({ malzemeSlug, sehirSlug, title, description, canoni
                   </span>
                 </div>
                 <h1 className="text-[clamp(28px,4vw,46px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  {sehirDe} {malzemeAdi} Fiyatları 2026
+                  {sehirDe} {malzemeAdi} Fiyatları {FIYAT_YILI}
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   {description}

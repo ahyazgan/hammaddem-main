@@ -11,10 +11,11 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const fiyat = getFiyatBySlug("kum")!;
 const canonical = "https://hammaddem.co/malzeme/kum";
-const title = "İnşaat Kumu Fiyatları 2026 | Ton Fiyatı 450–850 TL";
-const description = "İnşaat kumu ton fiyatı 450–850 TL (2026). Dere kumu, kırma ve yıkanmış kum; 1 kamyon kum fiyatı ve 11 ilde teslimat. İşinize özel teklif.";
+const title = `İnşaat Kumu Fiyatları ${FIYAT_YILI} | Ton Fiyatı 450–850 TL`;
+const description = `İnşaat kumu ton fiyatı 450–850 TL (${FIYAT_YILI}). Dere kumu, kırma ve yıkanmış kum; 1 kamyon kum fiyatı ve 11 ilde teslimat. İşinize özel teklif.`;
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },
@@ -88,7 +89,7 @@ const MalzemeKum = () => {
                   Malzeme
                 </span>
                 <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  İnşaat Kumu Fiyatları 2026 — Ton ve Kamyon Fiyatı
+                  İnşaat Kumu Fiyatları {FIYAT_YILI} — Ton ve Kamyon Fiyatı
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   Toptan inşaat kumu satış ve teslimatı. Dere kumu, deniz kumu, beton kumu çeşitleri. 11 ilde aynı gün teslimat, ton bazında kum fiyatı için online teklif alın.

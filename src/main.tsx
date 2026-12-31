@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { onYuklenenSayfayiSakla } from "./lib/onYuklenenSayfa";
 
 // Yeni sürüm yayınlanınca açık sekmelerdeki eski sayfa parçaları silinir; sayfayı bir kez yenile.
 window.addEventListener("vite:preloadError", (event) => {
@@ -15,4 +16,6 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+const kok = document.getElementById("root")!;
+onYuklenenSayfayiSakla(kok);
+createRoot(kok).render(<App />);

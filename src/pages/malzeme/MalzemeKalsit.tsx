@@ -11,10 +11,11 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const fiyat = getFiyatBySlug("kalsit")!;
 const canonical = "https://hammaddem.co/malzeme/kalsit";
-const title = "Kalsit Fiyatları 2026 | Kalsit Tozu Ton Fiyatı";
-const description = "Kalsit tozu ton fiyatı 2026: 1.500–4.000 TL/ton, mikron ve saflığa göre. Boya, plastik ve kağıt sanayisine silobas teslimat. İşinize özel teklif.";
+const title = `Kalsit Fiyatları ${FIYAT_YILI} | Kalsit Tozu Ton Fiyatı`;
+const description = `Kalsit tozu ton fiyatı ${FIYAT_YILI}: 1.500–4.000 TL/ton, mikron ve saflığa göre. Boya, plastik ve kağıt sanayisine silobas teslimat. İşinize özel teklif.`;
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },
@@ -88,7 +89,7 @@ const MalzemeKalsit = () => {
                   Malzeme
                 </span>
                 <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  Kalsit Fiyatları 2026 — Kalsit Tozu Ton Fiyatı
+                  Kalsit Fiyatları {FIYAT_YILI} — Kalsit Tozu Ton Fiyatı
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   Kalsit tozu ve öğütülmüş kalsit silobas taşımacılığı. Boya, plastik, kağıt sektörü için toptan kalsit tedariği. 11 ilde hızlı teslimat, online teklif alın.

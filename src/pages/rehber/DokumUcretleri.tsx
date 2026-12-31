@@ -9,10 +9,11 @@ import { DOKUM_UCRETLERI, DOKUM_FAQ, DOKUM_GUNCELLEME } from "@/data/hafriyatFiy
 import { ArrowRight, Phone, Info, MapPin, FileText, ExternalLink } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/hafriyat-dokum-ucretleri";
-const title = "Hafriyat Döküm Ücretleri 2026 | İstanbul, Ankara, Kocaeli";
+const title = `Hafriyat Döküm Ücretleri ${FIYAT_YILI} | İstanbul, Ankara, Kocaeli`;
 const description =
-  "2026 hafriyat döküm ücretleri il il: İstanbul İSTAÇ sahaları, Ankara, Kocaeli, Bursa döküm bedeli ve saha listesi. Kamyon başı döküm parası hesabı.";
+  `${FIYAT_YILI} hafriyat döküm ücretleri il il: İstanbul İSTAÇ sahaları, Ankara, Kocaeli, Bursa döküm bedeli ve saha listesi. Kamyon başı döküm parası hesabı.`;
 
 const DokumUcretleri = () => {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -29,7 +30,7 @@ const DokumUcretleri = () => {
         <meta name="description" content={description} />
         <meta
           name="keywords"
-          content="hafriyat döküm ücreti, istanbul hafriyat döküm fiyatları 2026, hafriyat döküm ücreti ankara, hafriyat döküm sahası ücreti, ibb hafriyat döküm ücreti, istaç hafriyat döküm fiyatları, hafriyat döküm parası ne kadar, hafriyat döküm sahası istanbul, hafriyat döküm belgesi nereden alınır"
+          content={`hafriyat döküm ücreti, istanbul hafriyat döküm fiyatları ${FIYAT_YILI}, hafriyat döküm ücreti ankara, hafriyat döküm sahası ücreti, ibb hafriyat döküm ücreti, istaç hafriyat döküm fiyatları, hafriyat döküm parası ne kadar, hafriyat döküm sahası istanbul, hafriyat döküm belgesi nereden alınır`}
         />
         <link rel="canonical" href={canonical} />
         <meta name="robots" content="index, follow" />
@@ -66,7 +67,7 @@ const DokumUcretleri = () => {
                 <FileText className="w-3 h-3" /> Rehber · {DOKUM_GUNCELLEME}
               </span>
               <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
-                Hafriyat Döküm Ücretleri 2026 —<br />
+                Hafriyat Döküm Ücretleri {FIYAT_YILI} —<br />
                 <span className="text-navy">İstanbul, Ankara, Bursa, İzmir, Kocaeli</span>
               </h1>
               <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-5">
@@ -188,7 +189,7 @@ const DokumUcretleri = () => {
                 Kendi İşinizi Hesaplayın <ArrowRight className="w-4 h-4" />
               </Link>
               <Link to="/hafriyat/fiyatlar" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-foreground bg-transparent border-[1.5px] border-border2 no-underline hover:border-navy hover:text-navy transition-all">
-                Hafriyat Fiyatları 2026
+                Hafriyat Fiyatları {FIYAT_YILI}
               </Link>
             </div>
           </div>

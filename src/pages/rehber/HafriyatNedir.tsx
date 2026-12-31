@@ -7,6 +7,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/utils/seoSchemas";
 import { ArrowRight, Phone, BookOpen, Check, X } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/hafriyat-nedir";
 const title = "Hafriyat Nedir? Hafriyat mı Harfiyat mı, Nasıl Yapılır";
 const description =
@@ -150,7 +151,7 @@ const HafriyatNedir = () => {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/hafriyat/fiyatlar" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground bg-background border-[1.5px] border-border2 no-underline hover:border-navy hover:text-navy transition-all">
-                Hafriyat fiyatları 2026
+                Hafriyat fiyatları {FIYAT_YILI}
               </Link>
               <Link to="/hafriyat/hesaplama" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground bg-background border-[1.5px] border-border2 no-underline hover:border-navy hover:text-navy transition-all">
                 Hafriyat hesaplama

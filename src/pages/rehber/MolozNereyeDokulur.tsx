@@ -9,8 +9,9 @@ import { DOKUM_UCRETLERI } from "@/data/hafriyatFiyatData";
 import { ArrowRight, Phone, AlertTriangle, MapPin, ExternalLink, Info } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/moloz-nereye-dokulur";
-const title = "Moloz Nereye Atılır? İstanbul, Ankara, Bursa, İzmir 2026";
+const title = `Moloz Nereye Atılır? İstanbul, Ankara, Bursa, İzmir ${FIYAT_YILI}`;
 const description =
   "Moloz nereye atılır: İstanbul, Ankara, Bursa, İzmir'de döküm yerleri, belediye moloz hizmeti ve izinsiz döküm cezası. Aynı gün moloz taşıma teklifi.";
 
@@ -52,7 +53,7 @@ const MolozNereyeDokulur = () => {
         <meta name="description" content={description} />
         <meta
           name="keywords"
-          content="moloz nereye atılır, moloz nereye dökülür, moloz nereye atılır istanbul, moloz döküm yeri, moloz atma yeri, moloz döküm sahası, moloz cezası ne kadar, moloz dökmenin cezası, moloz dökme cezası 2026, belediye moloz taşıma ücreti"
+          content={`moloz nereye atılır, moloz nereye dökülür, moloz nereye atılır istanbul, moloz döküm yeri, moloz atma yeri, moloz döküm sahası, moloz cezası ne kadar, moloz dökmenin cezası, moloz dökme cezası ${FIYAT_YILI}, belediye moloz taşıma ücreti`}
         />
         <link rel="canonical" href={canonical} />
         <meta name="robots" content="index, follow" />
