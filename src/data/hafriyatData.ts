@@ -1,3 +1,5 @@
+import { FIYAT_YILI } from "@/lib/yil";
+
 // Hafriyat SEO sayfaları için lokasyon bazlı benzersiz içerik.
 // Her lokasyonun intro paragrafları ve SSS'leri özgün tutulmalı —
 // kopya içerik Google'da sayfaların birbirini bastırmasına yol açar.
@@ -317,7 +319,7 @@ export const HAFRIYAT_ILLER: HafriyatLokasyon[] = [
     title: "Ankara Hafriyat Firması | Kazı, Moloz, Döküm Ücretleri",
     h1: "Ankara Hafriyat Firması — Kazı, Moloz Taşıma, Döküm",
     description:
-      "Ankara'da hafriyat firması: temel kazısı, hafriyat taşıma, moloz kaldırma. Ankara hafriyat döküm sahaları ve 2026 döküm ücretleri. İşinize özel teklif alın.",
+      `Ankara'da hafriyat firması: temel kazısı, hafriyat taşıma, moloz kaldırma. Ankara hafriyat döküm sahaları ve ${FIYAT_YILI} döküm ücretleri. İşinize özel teklif alın.`,
     keywords:
       "ankara hafriyat firmaları, hafriyat firmaları ankara, ankara hafriyat fiyatları, ankara hafriyat döküm sahaları, ankara moloz taşıma, ankara kepçe kiralama",
     intro: [

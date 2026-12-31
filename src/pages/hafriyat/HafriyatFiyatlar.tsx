@@ -17,10 +17,11 @@ import {
 import { ArrowRight, Phone, Info, Calculator, TrendingUp } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/hafriyat/fiyatlar";
-const title = "Hafriyat Fiyatları 2026 | m³ Fiyatı, Sefer ve Döküm Ücreti";
+const title = `Hafriyat Fiyatları ${FIYAT_YILI} | m³ Fiyatı, Sefer ve Döküm Ücreti`;
 const description =
-  "Hafriyat fiyatları 2026: yumuşak zemin 120–180 TL/m³, kayalık 260–400 TL/m³; kamyon sefer 2.500–5.500 TL. İl il güncel tablo, işinize özel net teklif.";
+  `Hafriyat fiyatları ${FIYAT_YILI}: yumuşak zemin 120–180 TL/m³, kayalık 260–400 TL/m³; kamyon sefer 2.500–5.500 TL. İl il güncel tablo, işinize özel net teklif.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -50,7 +51,7 @@ const HafriyatFiyatlar = () => {
         <meta name="description" content={description} />
         <meta
           name="keywords"
-          content="hafriyat fiyatları, hafriyat fiyatları 2026, hafriyat m3 fiyatı, hafriyat m3 fiyatı 2026, hafriyat fiyat listesi, hafriyat ücreti, hafriyat fiyatı nasıl hesaplanır, istanbul hafriyat fiyatları, kazı m3 fiyatı, hafriyat nakliye fiyatları"
+          content={`hafriyat fiyatları, hafriyat fiyatları ${FIYAT_YILI}, hafriyat m3 fiyatı, hafriyat m3 fiyatı ${FIYAT_YILI}, hafriyat fiyat listesi, hafriyat ücreti, hafriyat fiyatı nasıl hesaplanır, istanbul hafriyat fiyatları, kazı m3 fiyatı, hafriyat nakliye fiyatları`}
         />
         <link rel="canonical" href={canonical} />
         <meta name="robots" content="index, follow" />
@@ -89,13 +90,13 @@ const HafriyatFiyatlar = () => {
                 <TrendingUp className="w-3 h-3" /> Güncelleme: {HAFRIYAT_FIYAT_GUNCELLEME}
               </span>
               <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
-                Hafriyat Fiyatları 2026 —<br />
+                Hafriyat Fiyatları {FIYAT_YILI} —<br />
                 <span className="text-navy">m³ Fiyatı</span>, Kamyon Sefer ve Döküm Ücretleri
               </h1>
               <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-5">
                 Hafriyat fiyatı iki şekilde verilir: kazılan hacme göre <strong>m³ birim fiyatı</strong> ya da
                 taşınan araca göre <strong>kamyon sefer ücreti</strong>. Aşağıdaki tablolar piyasada
-                yaygın olarak karşılaşılan 2026 aralıklarıdır; döküm sahası bedeli ayrı bir kalemdir.
+                yaygın olarak karşılaşılan {FIYAT_YILI} aralıklarıdır; döküm sahası bedeli ayrı bir kalemdir.
               </p>
               <div className="flex items-start gap-2 text-xs text-txt-2 bg-off2 border border-border rounded-lg px-3.5 py-2.5 max-w-[620px] mb-6">
                 <Info className="w-4 h-4 shrink-0 mt-0.5 text-navy" />
@@ -122,7 +123,7 @@ const HafriyatFiyatlar = () => {
         <section className="py-14 px-4 md:px-10 bg-off">
           <div className="max-w-[1100px] mx-auto">
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">
-              Hafriyat m³ Fiyatı 2026 — Zemin Türüne Göre
+              Hafriyat m³ Fiyatı {FIYAT_YILI} — Zemin Türüne Göre
             </h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[620px]">
               m³ fiyatı kazı, yükleme ve nakliyeyi kapsar; döküm sahası bedeli ve KDV hariçtir.

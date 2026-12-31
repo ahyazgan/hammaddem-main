@@ -9,6 +9,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/uti
 import { MOLOZ_FIYATLARI } from "@/data/hafriyatFiyatData";
 import { HAFRIYAT_ILCELER } from "@/data/hafriyatData";
 import { ArrowRight, Phone, Hammer, AlertTriangle, CheckCircle, Info } from "lucide-react";
+import { FIYAT_YILINDA } from "@/lib/yil";
 
 const canonical = "https://hammaddem.co/hafriyat/yikim-sonrasi-hafriyat";
 const title = "Yıkım Sonrası Hafriyat ve Moloz Taşıma | Dönüşüm";
@@ -31,7 +32,7 @@ const faq = [
   },
   {
     q: "Yıkım molozu taşıma fiyatı ne kadar?",
-    a: "Kamyonla moloz taşıma 2026'da 3.000–7.500 TL/sefer, döküm sahası bedeli sefer başına 1.200–3.500 TL aralığındadır. Yıkım molozunda hacim yüksek olduğu için toplam maliyet sefer sayısıyla belirlenir; hacim büyüdükçe birim fiyat düşer.",
+    a: `Kamyonla moloz taşıma ${FIYAT_YILINDA} 3.000–7.500 TL/sefer, döküm sahası bedeli sefer başına 1.200–3.500 TL aralığındadır. Yıkım molozunda hacim yüksek olduğu için toplam maliyet sefer sayısıyla belirlenir; hacim büyüdükçe birim fiyat düşer.`,
   },
   {
     q: "Asbest çıkarsa ne oluyor?",

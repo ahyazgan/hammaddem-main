@@ -15,10 +15,11 @@ import {
 import { ArrowRight, Phone, Info, Calculator, Ruler, Truck, Coins } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/hafriyat/hesaplama";
 const title = "Hafriyat Hesaplama | m³, Kamyon Sayısı ve Maliyet Aracı";
 const description =
-  "Hafriyat hesaplama aracı: alan × derinlik ile kazı hacmi (m³), kabarma katsayısı, kaç kamyon gerekir ve 2026 tahmini maliyet. İşinize özel net teklif.";
+  `Hafriyat hesaplama aracı: alan × derinlik ile kazı hacmi (m³), kabarma katsayısı, kaç kamyon gerekir ve ${FIYAT_YILI} tahmini maliyet. İşinize özel net teklif.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const say = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
@@ -107,7 +108,7 @@ const HafriyatHesaplama = () => {
               </h1>
               <p className="text-base md:text-lg text-txt-2 leading-[1.7]">
                 Kazı alanınızın ölçülerini girin: yerinde hacmi, kabarma sonrası kamyona yüklenecek
-                hacmi, kaç sefer gerekeceğini ve 2026 piyasa aralıklarına göre tahmini bütçeyi
+                hacmi, kaç sefer gerekeceğini ve {FIYAT_YILI} piyasa aralıklarına göre tahmini bütçeyi
                 anında görün.
               </p>
             </div>
@@ -236,7 +237,7 @@ const HafriyatHesaplama = () => {
                 <div className="flex items-start gap-2 text-[11px] text-txt-3 mb-5">
                   <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                   <span>
-                    Sonuç, 2026 piyasa aralıklarıyla hesaplanan ön bütçedir; KDV hariçtir. Kesin fiyat
+                    Sonuç, {FIYAT_YILI} piyasa aralıklarıyla hesaplanan ön bütçedir; KDV hariçtir. Kesin fiyat
                     zemin etüdü, döküm mesafesi ve iş programına göre belirlenir.
                   </span>
                 </div>

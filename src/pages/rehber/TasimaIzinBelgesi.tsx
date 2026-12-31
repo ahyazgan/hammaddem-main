@@ -9,8 +9,9 @@ import { HAFRIYAT_BELGELERI, BELGE_ADIMLARI, BELGE_FAQ, DOKUM_UCRETLERI } from "
 import { ArrowRight, Phone, FileText, ShieldCheck, AlertTriangle, ExternalLink } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/hafriyat-tasima-izin-belgesi";
-const title = "Hafriyat Taşıma İzin Belgesi Nasıl Alınır? (2026)";
+const title = `Hafriyat Taşıma İzin Belgesi Nasıl Alınır? (${FIYAT_YILI})`;
 const description =
   "Hafriyat taşıma izin belgesi ve kabul belgesi nasıl alınır: başvuru adımları, gerekli evraklar, döküm fişi, mavi plaka ve cezalar. Belgeleri biz alıyoruz.";
 
@@ -178,7 +179,7 @@ const TasimaIzinBelgesi = () => {
                 Moloz nereye dökülür?
               </Link>
               <Link to="/rehber/hafriyat-dokum-ucretleri" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-foreground bg-transparent border-[1.5px] border-border2 no-underline hover:border-navy hover:text-navy transition-all">
-                Döküm ücretleri 2026
+                Döküm ücretleri {FIYAT_YILI}
               </Link>
               <Link to="/rehber/hafriyat-topragi-yonetmeligi" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-foreground bg-transparent border-[1.5px] border-border2 no-underline hover:border-navy hover:text-navy transition-all">
                 Yönetmelik özeti

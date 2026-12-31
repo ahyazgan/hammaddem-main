@@ -11,11 +11,12 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/uti
 import { SEFER_FIYATLARI, KAMYON_KAPASITELERI } from "@/data/hafriyatFiyatData";
 import { HAFRIYAT_ILLER } from "@/data/hafriyatData";
 import { CheckCircle, Clock, Shield, Truck, ArrowRight, Phone, Info } from "lucide-react";
+import { FIYAT_YILI, FIYAT_YILINDA } from "@/lib/yil";
 
 const canonical = "https://hammaddem.co/hizmetler/hafriyat-nakliyesi";
-const title = "Hafriyat Kamyonu Kiralama | Sefer, Saatlik, Günlük 2026";
+const title = `Hafriyat Kamyonu Kiralama | Sefer, Saatlik, Günlük ${FIYAT_YILI}`;
 const description =
-  "Hafriyat kamyonu kiralama fiyatları 2026: sefer başı, saatlik ve günlük damperli kamyon. Hafriyat nakliyesi, lisanslı araçlar. İşinize özel teklif.";
+  `Hafriyat kamyonu kiralama fiyatları ${FIYAT_YILI}: sefer başı, saatlik ve günlük damperli kamyon. Hafriyat nakliyesi, lisanslı araçlar. İşinize özel teklif.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -63,7 +64,7 @@ const avantajlar = [
 const faq = [
   {
     q: "Hafriyat kamyonu kiralama fiyatları ne kadar?",
-    a: "2026'da sefer başına 12–15 m³ kamyon 2.500–3.500 TL, 16–20 m³ kırkayak 3.500–4.500 TL, 24–30 m³ damperli tır 4.500–5.500 TL aralığındadır. Döküm sahası bedeli ayrıca hesaplanır; mesafe arttıkça fiyat üst banda yaklaşır.",
+    a: `${FIYAT_YILINDA} sefer başına 12–15 m³ kamyon 2.500–3.500 TL, 16–20 m³ kırkayak 3.500–4.500 TL, 24–30 m³ damperli tır 4.500–5.500 TL aralığındadır. Döküm sahası bedeli ayrıca hesaplanır; mesafe arttıkça fiyat üst banda yaklaşır.`,
   },
   {
     q: "Hafriyat kamyonu saatlik mi, sefer başına mı kiralanır?",
@@ -144,7 +145,7 @@ const HizmetHafriyat = () => {
                 </span>
                 <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
                   Hafriyat Kamyonu Kiralama —<br />
-                  <span className="text-navy">Sefer, Saatlik ve Günlük</span> Fiyatlar 2026
+                  <span className="text-navy">Sefer, Saatlik ve Günlük</span> Fiyatlar {FIYAT_YILI}
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-6">
                   Damperli kamyon ve kırkayak filomuzla hafriyat toprağı, moloz, kum, çakıl ve
@@ -182,7 +183,7 @@ const HizmetHafriyat = () => {
               Kamyon Tipine Göre Sefer Fiyatları
             </h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[640px]">
-              Şehir içi ortalama mesafe için 2026 piyasa aralıkları; döküm sahası bedeli hariçtir.
+              Şehir içi ortalama mesafe için {FIYAT_YILI} piyasa aralıkları; döküm sahası bedeli hariçtir.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-border bg-background mb-4">
               <table className="w-full min-w-[620px]">

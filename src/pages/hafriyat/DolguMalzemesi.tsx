@@ -9,11 +9,12 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/uti
 import { DOLGU_FIYATLARI, DOLGU_FAQ } from "@/data/hafriyatFiyatData";
 import { HAFRIYAT_ILLER } from "@/data/hafriyatData";
 import { ArrowRight, Phone, Info, Layers, CheckCircle, Mountain } from "lucide-react";
+import { FIYAT_YILI } from "@/lib/yil";
 
 const canonical = "https://hammaddem.co/hafriyat/dolgu-malzemesi";
-const title = "Dolgu Toprağı Fiyatı 2026 | Stabilize Dolgu, Tesviye";
+const title = `Dolgu Toprağı Fiyatı ${FIYAT_YILI} | Stabilize Dolgu, Tesviye`;
 const description =
-  "Dolgu toprağı fiyatı 2026: kamyon ve ton bazında dolgu toprağı, stabilize ve tuvenan dolgu, arazi tesviyesi. Kazı-dolgu dengesiyle maliyet düşürme.";
+  `Dolgu toprağı fiyatı ${FIYAT_YILI}: kamyon ve ton bazında dolgu toprağı, stabilize ve tuvenan dolgu, arazi tesviyesi. Kazı-dolgu dengesiyle maliyet düşürme.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -84,7 +85,7 @@ const DolguMalzemesi = () => {
                 </span>
                 <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
                   Dolgu Toprağı ve Stabilize Dolgu —<br />
-                  <span className="text-navy">2026 Fiyatları</span>, Arazi Tesviyesi
+                  <span className="text-navy">{FIYAT_YILI} Fiyatları</span>, Arazi Tesviyesi
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-6">
                   Dolgu toprağı, stabilize, tuvenan ve kırmataş dolguyu ocaktan şantiyenize taşıyor;
@@ -117,7 +118,7 @@ const DolguMalzemesi = () => {
 
         <section className="py-14 px-4 md:px-10 bg-off">
           <div className="max-w-[1100px] mx-auto">
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">Dolgu Malzemesi Fiyatları 2026</h2>
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">Dolgu Malzemesi Fiyatları {FIYAT_YILI}</h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[640px]">
               Dolgu malzemesinde fiyatın büyük kısmı nakliyedir; ocak veya kaynak saha ne kadar yakınsa
               ton başına maliyet o kadar düşer. Aşağıdaki aralıklar teslim fiyatlarıdır.

@@ -15,6 +15,7 @@ import {
 import { ArrowRight, Phone, Info, Truck, ExternalLink, Calculator } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/hafriyat-kamyonu-kac-m3";
 const title = "Hafriyat Kamyonu Kaç m³ Alır? 10 Teker, Kırkayak, Tır";
 const description =
@@ -179,7 +180,7 @@ const KamyonKacM3 = () => {
               1 Kamyon Hafriyat Kaç Para?
             </h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[620px]">
-              2026 piyasa aralıkları — şehir içi ortalama mesafe için, döküm bedeli hariç.
+              {FIYAT_YILI} piyasa aralıkları — şehir içi ortalama mesafe için, döküm bedeli hariç.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               {SEFER_FIYATLARI.map((s) => (

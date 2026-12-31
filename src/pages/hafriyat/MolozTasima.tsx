@@ -9,11 +9,12 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/uti
 import { MOLOZ_FIYATLARI, MOLOZ_TIPLERI, MOLOZ_FAQ, DOKUM_UCRETLERI } from "@/data/hafriyatFiyatData";
 import { HAFRIYAT_ILCELER, HAFRIYAT_ILLER } from "@/data/hafriyatData";
 import { ArrowRight, Phone, Info, Trash2, CheckCircle, AlertTriangle } from "lucide-react";
+import { FIYAT_YILI } from "@/lib/yil";
 
 const canonical = "https://hammaddem.co/hafriyat/moloz-tasima";
-const title = "Moloz Taşıma Fiyatları 2026 | Kamyon, Çuval, Konteyner";
+const title = `Moloz Taşıma Fiyatları ${FIYAT_YILI} | Kamyon, Çuval, Konteyner`;
 const description =
-  "Moloz taşıma fiyatları 2026: kamyon 3.000–7.500 TL, çuval 90–180 TL, konteyner 5.000–11.000 TL. İstanbul ve Marmara'da aynı gün moloz kaldırma.";
+  `Moloz taşıma fiyatları ${FIYAT_YILI}: kamyon 3.000–7.500 TL, çuval 90–180 TL, konteyner 5.000–11.000 TL. İstanbul ve Marmara'da aynı gün moloz kaldırma.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -78,7 +79,7 @@ const MolozTasima = () => {
                 </span>
                 <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
                   Moloz Taşıma —<br />
-                  <span className="text-navy">2026 Fiyatları</span>: Kamyon, Çuval ve Konteyner
+                  <span className="text-navy">{FIYAT_YILI} Fiyatları</span>: Kamyon, Çuval ve Konteyner
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-6">
                   Tadilat molozundan yıkım atığına, tek çuvaldan çok kamyonluk şantiye işine kadar
@@ -114,7 +115,7 @@ const MolozTasima = () => {
         <section className="py-14 px-4 md:px-10 bg-off">
           <div className="max-w-[1100px] mx-auto">
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">
-              Moloz Taşıma Fiyatları 2026
+              Moloz Taşıma Fiyatları {FIYAT_YILI}
             </h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[640px]">
               Aşağıdaki aralıklar şehir içi ortalama mesafe içindir. Molozun cinsi (karışık, beton,

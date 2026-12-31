@@ -8,6 +8,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/utils/seoSchemas";
 import { ArrowRight, Phone, FileText, Printer, AlertTriangle } from "lucide-react";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/rehber/hafriyat-fiyat-teklifi-ornegi";
 const title = "Hafriyat Fiyat Teklifi Örneği ve Sözleşme Maddeleri";
 const description =
@@ -139,7 +140,7 @@ const TeklifOrnegi = () => {
             </div>
             <p className="text-sm text-txt-2 mb-6 max-w-[680px]">
               Senaryo: <strong>1.200 m³ yerinde kazı</strong>, killi zemin, 12–15 m³ kamyon,
-              döküm sahasına 25 km. Rakamlar 2026 piyasa aralıklarından örnek amaçlı seçilmiştir.
+              döküm sahasına 25 km. Rakamlar {FIYAT_YILI} piyasa aralıklarından örnek amaçlı seçilmiştir.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-border bg-background">
               <table className="w-full min-w-[680px]">

@@ -7,9 +7,10 @@ import { FIYAT_DATA } from "@/data/fiyatData";
 import { buildBreadcrumbJsonLd } from "@/utils/seoSchemas";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const canonical = "https://hammaddem.co/fiyatlar";
-const title = "Hammadde Fiyatları 2026 | Kum, Çakıl, Çimento Ton Fiyatı";
-const description = "Kum çakıl fiyatları 2026 ve 10 hammaddenin ton fiyatı: kum 450–850 TL, çakıl 450–700 TL, çimento 3.000–4.800 TL. İşinize özel teslimatlı teklif.";
+const title = `Hammadde Fiyatları ${FIYAT_YILI} | Kum, Çakıl, Çimento Ton Fiyatı`;
+const description = `Kum çakıl fiyatları ${FIYAT_YILI} ve 10 hammaddenin ton fiyatı: kum 450–850 TL, çakıl 450–700 TL, çimento 3.000–4.800 TL. İşinize özel teslimatlı teklif.`;
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Ana Sayfa", url: "/" },
@@ -20,7 +21,7 @@ const Fiyatlar = () => {
   const productListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Hammadde Fiyatları 2026",
+    name: `Hammadde Fiyatları ${FIYAT_YILI}`,
     description,
     url: canonical,
     numberOfItems: FIYAT_DATA.length,
@@ -38,7 +39,7 @@ const Fiyatlar = () => {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: "Çimento ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir." } },
+      { "@type": "Question", name: "Çimento ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: `${FIYAT_YILI} yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir.` } },
       { "@type": "Question", name: "Kum ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "İnşaat kumu ton fiyatı 450 – 850 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir." } },
       { "@type": "Question", name: "Çakıl ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "Çakıl ton fiyatı 450 – 700 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." } },
       { "@type": "Question", name: "Kireç ton fiyatı ne kadar?", acceptedAnswer: { "@type": "Answer", text: "Kireç ton fiyatı 2.000 – 5.000 TL arasında değişmektedir. Sönmemiş kireç (CaO) saflığa göre üst banda, sönmüş kireç alt-orta banda yakındır." } },
@@ -51,7 +52,7 @@ const Fiyatlar = () => {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="hammadde fiyatları, çimento fiyatı, kum fiyatı, çakıl fiyatı, mıcır fiyatı, kalsit fiyatı, kireç fiyatı, alçı fiyatı, 2026 fiyat listesi, inşaat malzemesi fiyatları" />
+        <meta name="keywords" content={`hammadde fiyatları, çimento fiyatı, kum fiyatı, çakıl fiyatı, mıcır fiyatı, kalsit fiyatı, kireç fiyatı, alçı fiyatı, ${FIYAT_YILI} fiyat listesi, inşaat malzemesi fiyatları`} />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -85,7 +86,7 @@ const Fiyatlar = () => {
               </span>
               <h1 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-tight text-foreground mb-4">
                 Hammadde Fiyatları<br />
-                <span className="text-primary">2026</span>
+                <span className="text-primary">{FIYAT_YILI}</span>
               </h1>
               <p className="text-base md:text-lg text-txt-2 leading-relaxed mb-4 max-w-[560px]">
                 Çimento, kum, çakıl, kalsit, mıcır, kireç ve diğer hammadde fiyatlarını ton bazında karşılaştırın. Güncel piyasa fiyat aralıkları ve online teklif imkânı.
@@ -179,7 +180,7 @@ const Fiyatlar = () => {
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-8 text-foreground">Hammadde Fiyatları Hakkında Sık Sorulan Sorular</h2>
             <div className="space-y-5">
               {[
-                { q: "Çimento ton fiyatı ne kadar?", a: "2026 yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir. Güncel çimento fiyatı için online teklif alın." },
+                { q: "Çimento ton fiyatı ne kadar?", a: `${FIYAT_YILI} yılı itibarıyla dökme çimento (silobas) ton fiyatı 3.000 – 4.800 TL arasında değişmektedir. Fiyat; çimento türü (CEM I, CEM II), miktar, mesafe ve piyasa koşullarına göre farklılık gösterir. Güncel çimento fiyatı için online teklif alın.` },
                 { q: "Kum ton fiyatı ne kadar?", a: "İnşaat kumu ton fiyatı 450 – 850 TL arasında değişmektedir. Dere kumu, kırma kum ve yıkanmış kum türlerine göre fiyat farklılık gösterir. Bölge ve miktara bağlı olarak indirim uygulanabilir." },
                 { q: "Çakıl ton fiyatı ne kadar?", a: "Çakıl ton fiyatı 450 – 700 TL arasında değişmektedir. Granülometri, çakıl türü ve teslimat bölgesine göre fiyat değişir." },
                 { q: "Kireç ton fiyatı ne kadar?", a: "Kireç ton fiyatı 2.000 – 5.000 TL arasında değişmektedir. Sönmemiş kireç (CaO) saflığa göre üst banda, sönmüş kireç alt-orta banda yakındır. Mikronize ve torbalı kireç için ayrıca teklif alın." },

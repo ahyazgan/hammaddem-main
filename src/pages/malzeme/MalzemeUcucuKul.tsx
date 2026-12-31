@@ -11,10 +11,11 @@ import FiyatBanner from "@/components/landing/FiyatBanner";
 import { getFiyatBySlug } from "@/data/fiyatData";
 
 import HeroGorsel from "@/components/HeroGorsel";
+import { FIYAT_YILI } from "@/lib/yil";
 const fiyat = getFiyatBySlug("ucucu-kul")!;
 const canonical = "https://hammaddem.co/malzeme/ucucu-kul";
-const title = "Uçucu Kül Fiyatı 2026 | Ton Fiyatı, Silobas Teslimat";
-const description = "Uçucu kül ton fiyatı 2026: 800–2.000 TL/ton. F ve C sınıfı termik santral külü, silobas ile beton santraline teslimat. İşinize özel teklif.";
+const title = `Uçucu Kül Fiyatı ${FIYAT_YILI} | Ton Fiyatı, Silobas Teslimat`;
+const description = `Uçucu kül ton fiyatı ${FIYAT_YILI}: 800–2.000 TL/ton. F ve C sınıfı termik santral külü, silobas ile beton santraline teslimat. İşinize özel teklif.`;
 
 const avantajlar = [
   { icon: Clock, title: "İşinize Özel Teklif", desc: "Online talep formunu doldur, değerlendirme sonrasında rekabetçi fiyat teklifi al." },
@@ -88,7 +89,7 @@ const MalzemeUcucuKul = () => {
                   Malzeme
                 </span>
                 <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-tight leading-[1.1] mb-5">
-                  Uçucu Kül Fiyatları 2026 — Ton Fiyatı
+                  Uçucu Kül Fiyatları {FIYAT_YILI} — Ton Fiyatı
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-8 max-w-[500px]">
                   Termik santral uçucu külü silobas taşımacılığı ve toptan tedariği. Çimento, beton ve zemin iyileştirme uygulamaları için 11 ilde teslimat. Online teklif alın.

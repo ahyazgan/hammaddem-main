@@ -15,11 +15,12 @@ import {
 } from "@/data/hafriyatFiyatData";
 import { HAFRIYAT_ILLER } from "@/data/hafriyatData";
 import { ArrowRight, Phone, Info, Shovel, Clock, Calculator, CheckCircle } from "lucide-react";
+import { FIYAT_YILI } from "@/lib/yil";
 
 const canonical = "https://hammaddem.co/hafriyat/temel-kazisi";
-const title = "Temel Kazısı | 2026 Birim Fiyat, Süre, Aşamalar";
+const title = `Temel Kazısı | ${FIYAT_YILI} Birim Fiyat, Süre, Aşamalar`;
 const description =
-  "Temel kazısı 2026: m³ birim fiyat, kaç gün sürer, aşamaları, kot verme ve su çıkması. Bodrum, havuz ve bitişik nizam kazıları. İşinize özel teklif.";
+  `Temel kazısı ${FIYAT_YILI}: m³ birim fiyat, kaç gün sürer, aşamaları, kot verme ve su çıkması. Bodrum, havuz ve bitişik nizam kazıları. İşinize özel teklif.`;
 
 const tl = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -91,7 +92,7 @@ const TemelKazisi = () => {
                 </span>
                 <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold tracking-tight leading-[1.12] mb-5">
                   Temel Kazısı —<br />
-                  <span className="text-navy">2026 Fiyatları</span>, Kaç Gün Sürer, Nasıl Yapılır
+                  <span className="text-navy">{FIYAT_YILI} Fiyatları</span>, Kaç Gün Sürer, Nasıl Yapılır
                 </h1>
                 <p className="text-base md:text-lg text-txt-2 leading-[1.7] mb-6">
                   Konut, site ve tesis projelerinde temel, bodrum ve havuz kazısı; iksa ile koordineli
@@ -127,7 +128,7 @@ const TemelKazisi = () => {
         <section className="py-14 px-4 md:px-10 bg-off">
           <div className="max-w-[1100px] mx-auto">
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">
-              Temel Kazısı m³ Birim Fiyatı 2026
+              Temel Kazısı m³ Birim Fiyatı {FIYAT_YILI}
             </h2>
             <p className="text-sm text-txt-2 mb-8 max-w-[640px]">
               Birim fiyat kazı, yükleme ve nakliyeyi kapsar; döküm sahası bedeli ve KDV hariçtir.
